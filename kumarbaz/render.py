@@ -389,7 +389,7 @@ def sc_oylama(t, dur, p, ctx):
     w, h = 330 * pul, 68 * pul
     d.rounded_rectangle((CX - w, 1120 - h, CX + w, 1120 + h), radius=40, fill=(204, 0, 0))
     text_center(d, (CX, 1120), "BEĞEN & ABONE OL", F_CAP(int(56 * pul)), WHITE)
-    text_center(d, (CX, 1240), "Yeni bölüm yarın 19:00", F_BOLD(40), (200, 190, 170))
+    text_center(d, (CX, 1240), "Yeni bölüm yarın 18:00", F_BOLD(40), (200, 190, 170))
     return im
 
 SC = dict(kapi=sc_kapi, masa=sc_masa, felek=sc_felek, yen=sc_yen, kartlar=sc_kartlar, odul=sc_odul,
