@@ -11,7 +11,7 @@ B4 Aşk: adı → sevdiği kadın döner | masa altında suç ortağı
 B5 Gençlik: yılları → 20 yaş genç | deste değişimi
 B6 Büyük El: ruhu → "Felek'in yeri" (kazanır gibi) | tüm hileler
 2. PERDE — BEDEL
-B7 İfşa: Felek yendeki kartı çeker: "Altı eldir izin veriyorum." Her kazanç başkasından alınmış (altın=bir dulun birikimi, aşk=başkasının evi, gençlik=annesinin ömrü). Sonda: "B1'e dön, 0:23'e bak 👀"
+B7 İfşa: Felek yendeki kartı çeker: "Altı eldir izin veriyorum." Her kazanç başkasından alınmış (altın=bir dulun birikimi, aşk=başkasının evi, gençlik=annesinin ömrü). Sonda: "B1'e dön, 0:37'ye bak 👀"
 B8 Gölge: geri almak için oynar, dürüst → gölgesini kaybeder (kimse onu fark etmez)
 B9 Ses: sesini kaybeder; annesine "affet" diyemez
 B10 Son El: her şeyi geri almak için kendini ortaya koyar. Felek kaybeder gibi yapar, ayağa kalkar, beyaz ceketi Kenan'a giydirir: "Artık masa senin." Kenan krupiye olur; kapı açılır, yeni bir borçlu girer. (Sezon sonu cliffhanger: Felek de eskiden bir Kenan mıydı?)

@@ -131,7 +131,18 @@ def sc_kapi(t, dur, p, ctx):
             d.rectangle((col + off, row, col + off + 114, row + 40), fill=(v + 6, v - 2, v - 4))
     # kapı
     d.rectangle((300, 520, 640, 1180), fill=(26, 24, 28), outline=(60, 56, 60), width=6)
-    for yy in (640, 860, 1080): d.line([(310, yy), (630, yy)], fill=(44, 42, 46), width=4)
+    if p.get("acil"):
+        k = ease(t / max(dur * 0.8, .1))
+        d.rectangle((306, 526, 634, 1174), fill=(150, 20, 24))
+        d.polygon([(470, 700), (420, 1174), (520, 1174)], fill=(220, 60, 50))
+        wpan = int(328 * (1 - k))
+        if wpan > 6: d.rectangle((306, 526, 306 + wpan, 1174), fill=(26, 24, 28), outline=(60, 56, 60), width=4)
+    else:
+        for yy in (640, 860, 1080): d.line([(310, yy), (630, yy)], fill=(44, 42, 46), width=4)
+    if p.get("kagit"):
+        d.polygon([(400, 700), (540, 690), (548, 880), (408, 890)], fill=(225, 220, 205))
+        text_center(d, (474, 735), "HACİZ", F_BOLD(34), (170, 20, 26))
+        for j in range(5): d.line([(420, 775 + j * 20), (530, 770 + j * 20)], fill=(120, 116, 108), width=3)
     # kırmızı lamba
     on = 1.0 if p.get("isik") else (0.55 + 0.45 * (math.sin(t * 9) > -0.2))
     d.ellipse((445, 430, 495, 480), fill=tuple(int(c * on) for c in (255, 40, 40)))
@@ -422,8 +433,9 @@ def finish(im, t):
     return np.clip(a, 0, 255).astype(np.uint8)
 
 # ---------- ses ----------
-def load_wav(path):
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
+def load_wav(path, tempo=1.0):
+    af = ["-af", f"atempo={tempo}"] if abs(tempo - 1.0) > 1e-3 else []
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path] + af + ["-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.float32).copy()
 
 def best_start(song, win_s):
@@ -453,20 +465,31 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--songs", default=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "songs"))
     ap.add_argument("--sessiz", action="store_true")
+    ap.add_argument("--hedef", type=float, default=60.0, help="hedef süre (sn); anlatım gerekirse hafifçe hızlandırılır (en fazla 1.12x)")
     a = ap.parse_args()
     b = next(x for x in BOLUMLER if x["no"] == a.bolum)
     sar = {"laf-i-guzaf": "Laf-ı Güzaf", "harami": "Harami", "kaybedenin-sesini": "Kaybedenin Sesini", "kapi-hala-aralik": "Kapı Hâlâ Aralık",
            "yargila": "Yargıla", "mesafe": "Mesafe", "bir-insan": "Bir İnsan", "bir-harf": "Bir Harf", "kor-kalbim": "Kör Kalbim", "mecburdum": "Mecburdum"}
-    HOOK = 2.6; PAD = 0.35
+    HOOK = 2.2; PAD = 0.22
+    tempo = 1.0
+    if a.ses and not a.sessiz:
+        raw = 0.0
+        for i in range(len(b["sahneler"])):
+            pth = os.path.join(a.ses, f"s{i:02d}.wav")
+            if os.path.exists(pth):
+                raw += float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", pth], capture_output=True, text=True).stdout)
+        budget = a.hedef - HOOK - PAD * len(b["sahneler"]) - 1.0
+        if raw > budget: tempo = min(1.12, raw / budget)
+        print("tempo", round(tempo, 3))
     voices, durs = [], []
     for i, (_, _, cumle) in enumerate(b["sahneler"]):
         if a.ses and not a.sessiz and os.path.exists(os.path.join(a.ses, f"s{i:02d}.wav")):
-            v = load_wav(os.path.join(a.ses, f"s{i:02d}.wav"))
+            v = load_wav(os.path.join(a.ses, f"s{i:02d}.wav"), tempo)
         else:
             v = np.zeros(int(SR * max(1.6, len(cumle) * 0.065)), np.float32)
         voices.append(v); durs.append(len(v) / SR + PAD)
     # son sahne (oylama) en az 4 sn
-    durs[-1] = max(durs[-1], 4.0)
+    durs[-1] = max(durs[-1], 3.6)
     total = HOOK + sum(durs)
     print("toplam sure", round(total, 2))
     # ses miksi
