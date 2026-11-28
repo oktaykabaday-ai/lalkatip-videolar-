@@ -487,13 +487,13 @@ def main():
     mix = vo * 1.0 + mu * duck
     fade = int(1.2 * SR); mix[int(total * SR) - fade:int(total * SR)] *= np.linspace(1, 0, fade)
     mix = mix[: int(total * SR)]
-    mix = mix / max(1e-6, np.abs(mix).max()) * 0.92
+    mix = (mix / max(1e-6, np.abs(mix).max()) * 0.92).astype(np.float32)
     wavp = a.out + ".wav"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", wavp], input=mix.tobytes(), check=True)
     # video
     proc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                              "-i", wavp, "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-maxrate", "5M", "-bufsize", "10M", "-pix_fmt", "yuv420p",
-                             "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", a.out], stdin=subprocess.PIPE)
+                             "-af", "loudnorm=I=-14:TP=-1.0:LRA=11", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", a.out], stdin=subprocess.PIPE)
     ctx = {}
     nf = int(total * FPS)
     caps = []
