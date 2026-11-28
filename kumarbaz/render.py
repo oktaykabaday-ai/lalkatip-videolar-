@@ -480,7 +480,10 @@ def main():
                 raw += float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", pth], capture_output=True, text=True).stdout)
         budget = a.hedef - HOOK - PAD * len(b["sahneler"]) - 1.0
         if raw > budget: tempo = min(1.12, raw / budget)
-        print("tempo", round(tempo, 3))
+        else:
+            # kısa bölüm: sahneler arası dramatik nefes (müzik öne çıkar), en fazla 1.4 sn
+            PAD = min(1.4, max(0.22, (a.hedef - 1.0 - HOOK - raw) / len(b["sahneler"])))
+        print("tempo", round(tempo, 3), "pad", round(PAD, 2))
     voices, durs = [], []
     for i, (_, _, cumle) in enumerate(b["sahneler"]):
         if a.ses and not a.sessiz and os.path.exists(os.path.join(a.ses, f"s{i:02d}.wav")):
