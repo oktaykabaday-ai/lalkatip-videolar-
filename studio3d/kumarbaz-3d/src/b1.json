@@ -1,0 +1,477 @@
+{
+ "no": 1,
+ "ad": "BAŞLANGIÇ",
+ "hook": [
+  "SON PARASIYLA",
+  "FELEK'LE KUMAR OYNADI"
+ ],
+ "sarki": "laf-i-guzaf",
+ "hookEnd": 66,
+ "total": 1766,
+ "shots": [
+  {
+   "tip": "kapi",
+   "p": {
+    "kagit": 1
+   },
+   "a": 0,
+   "b": 194,
+   "v0": 66,
+   "v1": 187,
+   "cumle": "Gece üçtü. Kenan'ın kapısına yine bir haciz kâğıdı yapışmıştı.",
+   "caps": [
+    {
+     "a": 66,
+     "b": 86,
+     "text": "Gece üçtü."
+    },
+    {
+     "a": 86,
+     "b": 132,
+     "text": "Kenan'ın kapısına yine"
+    },
+    {
+     "a": 132,
+     "b": 164,
+     "text": "bir haciz kâğıdı"
+    },
+    {
+     "a": 164,
+     "b": 187,
+     "text": "yapışmıştı."
+    }
+   ]
+  },
+  {
+   "tip": "kapi",
+   "p": {
+    "isik": 1
+   },
+   "a": 194,
+   "b": 315,
+   "v0": 194,
+   "v1": 309,
+   "cumle": "Borcu, ömründen büyüktü. Cebinde ise tek bir para kalmıştı.",
+   "caps": [
+    {
+     "a": 194,
+     "b": 206,
+     "text": "Borcu,"
+    },
+    {
+     "a": 206,
+     "b": 241,
+     "text": "ömründen büyüktü."
+    },
+    {
+     "a": 241,
+     "b": 272,
+     "text": "Cebinde ise tek"
+    },
+    {
+     "a": 272,
+     "b": 309,
+     "text": "bir para kalmıştı."
+    }
+   ]
+  },
+  {
+   "tip": "kapi",
+   "p": {
+    "isik": 1
+   },
+   "a": 315,
+   "b": 484,
+   "v0": 315,
+   "v1": 477,
+   "cumle": "Biri ona bir adres fısıldamıştı: İstanbul'un altında, kapısı olmayan bir kumarhane.",
+   "caps": [
+    {
+     "a": 315,
+     "b": 340,
+     "text": "Biri ona bir"
+    },
+    {
+     "a": 340,
+     "b": 379,
+     "text": "adres fısıldamıştı:"
+    },
+    {
+     "a": 379,
+     "b": 420,
+     "text": "İstanbul'un altında,"
+    },
+    {
+     "a": 420,
+     "b": 457,
+     "text": "kapısı olmayan bir"
+    },
+    {
+     "a": 457,
+     "b": 477,
+     "text": "kumarhane."
+    }
+   ]
+  },
+  {
+   "tip": "kapi",
+   "p": {
+    "isik": 1,
+    "acil": 1
+   },
+   "a": 484,
+   "b": 594,
+   "v0": 484,
+   "v1": 587,
+   "cumle": "Kenan kapıyı çalmadı bile. Kapı kendiliğinden açıldı.",
+   "caps": [
+    {
+     "a": 484,
+     "b": 524,
+     "text": "Kenan kapıyı çalmadı"
+    },
+    {
+     "a": 524,
+     "b": 534,
+     "text": "bile."
+    },
+    {
+     "a": 534,
+     "b": 587,
+     "text": "Kapı kendiliğinden açıldı."
+    }
+   ]
+  },
+  {
+   "tip": "masa",
+   "p": {
+    "bahis": "SON PARA"
+   },
+   "a": 594,
+   "b": 709,
+   "v0": 594,
+   "v1": 703,
+   "cumle": "İçeride ne müzik vardı, ne kahkaha. Sadece tek bir masa.",
+   "caps": [
+    {
+     "a": 594,
+     "b": 627,
+     "text": "İçeride ne müzik"
+    },
+    {
+     "a": 627,
+     "b": 640,
+     "text": "vardı,"
+    },
+    {
+     "a": 640,
+     "b": 663,
+     "text": "ne kahkaha."
+    },
+    {
+     "a": 663,
+     "b": 692,
+     "text": "Sadece tek bir"
+    },
+    {
+     "a": 692,
+     "b": 703,
+     "text": "masa."
+    }
+   ]
+  },
+  {
+   "tip": "felek",
+   "p": {
+    "soz": ""
+   },
+   "a": 709,
+   "b": 891,
+   "v0": 709,
+   "v1": 885,
+   "cumle": "Masada beyaz takımlı bir adam oturuyordu. Kimse adını bilmezdi. Ona sadece Felek derlerdi.",
+   "caps": [
+    {
+     "a": 709,
+     "b": 750,
+     "text": "Masada beyaz takımlı"
+    },
+    {
+     "a": 750,
+     "b": 791,
+     "text": "bir adam oturuyordu."
+    },
+    {
+     "a": 791,
+     "b": 834,
+     "text": "Kimse adını bilmezdi."
+    },
+    {
+     "a": 834,
+     "b": 866,
+     "text": "Ona sadece Felek"
+    },
+    {
+     "a": 866,
+     "b": 885,
+     "text": "derlerdi."
+    }
+   ]
+  },
+  {
+   "tip": "felek",
+   "p": {
+    "soz": "Burada insan oynanır."
+   },
+   "a": 891,
+   "b": 1017,
+   "v0": 891,
+   "v1": 1010,
+   "cumle": "Burada para oynanmaz Kenan, dedi Felek. Burada insan oynanır.",
+   "caps": [
+    {
+     "a": 891,
+     "b": 932,
+     "text": "Burada para oynanmaz"
+    },
+    {
+     "a": 932,
+     "b": 945,
+     "text": "Kenan,"
+    },
+    {
+     "a": 945,
+     "b": 967,
+     "text": "dedi Felek."
+    },
+    {
+     "a": 967,
+     "b": 1010,
+     "text": "Burada insan oynanır."
+    }
+   ]
+  },
+  {
+   "tip": "masa",
+   "p": {
+    "bahis": "SON PARA",
+    "fis": 1
+   },
+   "a": 1017,
+   "b": 1105,
+   "v0": 1017,
+   "v1": 1099,
+   "cumle": "Kenan güldü. Son parasını masaya fırlattı.",
+   "caps": [
+    {
+     "a": 1017,
+     "b": 1042,
+     "text": "Kenan güldü."
+    },
+    {
+     "a": 1042,
+     "b": 1080,
+     "text": "Son parasını masaya"
+    },
+    {
+     "a": 1080,
+     "b": 1099,
+     "text": "fırlattı."
+    }
+   ]
+  },
+  {
+   "tip": "yen",
+   "p": {
+    "ipucu": 1
+   },
+   "a": 1105,
+   "b": 1241,
+   "v0": 1105,
+   "v1": 1234,
+   "cumle": "Kartlar dağıtıldı. Kenan'ın elleri titremiyordu. Hiç titremiyordu.",
+   "caps": [
+    {
+     "a": 1105,
+     "b": 1142,
+     "text": "Kartlar dağıtıldı."
+    },
+    {
+     "a": 1142,
+     "b": 1200,
+     "text": "Kenan'ın elleri titremiyordu."
+    },
+    {
+     "a": 1200,
+     "b": 1234,
+     "text": "Hiç titremiyordu."
+    }
+   ]
+  },
+  {
+   "tip": "kartlar",
+   "p": {
+    "felek": [
+     "K♠",
+     "K♥"
+    ],
+    "kenan": [
+     "A♠",
+     "A♦"
+    ],
+    "kazanan": "kenan"
+   },
+   "a": 1241,
+   "b": 1431,
+   "v0": 1241,
+   "v1": 1424,
+   "cumle": "Felek ilk kartı açtı: papaz. İkincisi... yine papaz. Kenan yavaşça kartlarını çevirdi. İki as.",
+   "caps": [
+    {
+     "a": 1241,
+     "b": 1272,
+     "text": "Felek ilk kartı"
+    },
+    {
+     "a": 1272,
+     "b": 1283,
+     "text": "açtı:"
+    },
+    {
+     "a": 1283,
+     "b": 1296,
+     "text": "papaz."
+    },
+    {
+     "a": 1296,
+     "b": 1319,
+     "text": "İkincisi..."
+    },
+    {
+     "a": 1319,
+     "b": 1342,
+     "text": "yine papaz."
+    },
+    {
+     "a": 1342,
+     "b": 1392,
+     "text": "Kenan yavaşça kartlarını"
+    },
+    {
+     "a": 1392,
+     "b": 1409,
+     "text": "çevirdi."
+    },
+    {
+     "a": 1409,
+     "b": 1424,
+     "text": "İki as."
+    }
+   ]
+  },
+  {
+   "tip": "odul",
+   "p": {
+    "esya": "para",
+    "yazi": "BORCUNUN İKİ KATI"
+   },
+   "a": 1431,
+   "b": 1513,
+   "v0": 1431,
+   "v1": 1507,
+   "cumle": "Kenan kazandı. Borcunun tam iki katını.",
+   "caps": [
+    {
+     "a": 1431,
+     "b": 1459,
+     "text": "Kenan kazandı."
+    },
+    {
+     "a": 1459,
+     "b": 1492,
+     "text": "Borcunun tam iki"
+    },
+    {
+     "a": 1492,
+     "b": 1507,
+     "text": "katını."
+    }
+   ]
+  },
+  {
+   "tip": "felek",
+   "p": {
+    "soz": "Bir el daha?",
+    "gulumse": 1
+   },
+   "a": 1513,
+   "b": 1625,
+   "v0": 1513,
+   "v1": 1619,
+   "cumle": "Felek o gece ilk kez gülümsedi. Ve sordu: Bir el daha?",
+   "caps": [
+    {
+     "a": 1513,
+     "b": 1538,
+     "text": "Felek o gece"
+    },
+    {
+     "a": 1538,
+     "b": 1575,
+     "text": "ilk kez gülümsedi."
+    },
+    {
+     "a": 1575,
+     "b": 1594,
+     "text": "Ve sordu:"
+    },
+    {
+     "a": 1594,
+     "b": 1619,
+     "text": "Bir el daha?"
+    }
+   ]
+  },
+  {
+   "tip": "oylama",
+   "p": {},
+   "a": 1625,
+   "b": 1766,
+   "v0": 1625,
+   "v1": 1760,
+   "cumle": "Sence Kenan bir el daha oynasın mı? Evet mi, hayır mı? Yorumlara yaz.",
+   "caps": [
+    {
+     "a": 1625,
+     "b": 1657,
+     "text": "Sence Kenan bir"
+    },
+    {
+     "a": 1657,
+     "b": 1688,
+     "text": "el daha oynasın"
+    },
+    {
+     "a": 1688,
+     "b": 1695,
+     "text": "mı?"
+    },
+    {
+     "a": 1695,
+     "b": 1711,
+     "text": "Evet mi,"
+    },
+    {
+     "a": 1711,
+     "b": 1730,
+     "text": "hayır mı?"
+    },
+    {
+     "a": 1730,
+     "b": 1760,
+     "text": "Yorumlara yaz."
+    }
+   ]
+  }
+ ]
+}

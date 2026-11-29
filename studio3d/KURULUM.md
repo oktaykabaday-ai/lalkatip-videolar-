@@ -59,3 +59,31 @@ node scripts/render-timed.mjs KumarbazTest out/kumarbaz/test.mp4 1 2            
 - 3D 720x1280 çizilip (inputProps dpr, varsayılan 0.667) 1080x1920'ye büyütülüyor; yazılar DOM'da tam çözünürlük.
 - ÖLÇÜM: 59 sn (1774 kare) → 36,5 dk = 1,24 sn/kare (tam çözünürlükte 2,95 sn/kare idi). 18:00 için en geç 17:00'de başlat.
 - Ses bindirme: `ffmpeg -i video.mp4 -i <2D bölüm>.mp4 -map 0:v:0 -map 1:a:0 -c:v libx264 -crf 20 -c:a copy -shortest out.mp4`
+
+## ★ GÜNCEL (29 Kas akşam): KUMARBAZ ve ELİF artık SADECE 3D
+Kurulum tek komut (repo kökünden): `bash studio3d/kur.sh && source ~/studio3d/env.sh && cd ~/studio3d/claude-animated-shorts/studio`
+(stüdyoyu klonlar, npm install, `studio3d/kumarbaz-3d` + `studio3d/elif-3d` kodunu ve `Root.tsx`'i yerine koyar, CHROME yolunu bulur.)
+
+### Kumarbaz bölümü (KumarbazEp)
+1. Kaan sesleri: bolumler.py'deki her sahne cümlesi → Speko → /tmp/kb/s00.wav, s01.wav …
+2. `python3 studio3d/kumarbaz-3d/build_ep.py --bolum N --ses /tmp/kb --json /tmp/epN.json --wav /tmp/epN.wav` (repo kökünden; zamanlama/miks = render.py)
+3. Kontrol kareleri: `node scripts/render-ep.mjs /tmp/epN.json /tmp/kN_ 100,400,800 ` (stüdyoda; yarım boy jpg) → bak.
+4. Video: `node scripts/render-ep.mjs /tmp/epN.json /tmp/epN_v.mp4` (45-60 sn ≈ 25-40 dk)
+5. Ses bindir: `ffmpeg -y -i /tmp/epN_v.mp4 -i /tmp/epN.wav -map 0:v -map 1:a -c:v libx264 -crf 21 -maxrate 6M -bufsize 12M -pix_fmt yuv420p -af loudnorm=I=-14:TP=-1.0:LRA=11 -c:a aac -b:a 192k -shortest -movflags +faststart videos/YYYY-MM-DD-kumarbaz-bN-3d.mp4`
+Sahne tipleri hepsi 3D'de var: kapi (kagit/isik/acil), masa (bahis, fis → para/altın/senet atılır), felek (soz, gulumse), yen (ipucu 1-6, acik),
+kartlar (her sayıda kart, kazanan), odul (para/altin/isim/gul/taht, yazi, karanlik), ayna (yasli/genc), anne (son → mum söner),
+golge (kalabalik), ceket (beyaz ceket Kenan'a geçer; sonra Kenan Felek'in koltuğunda), oylama (ek).
+
+### Elif bölümü (ElifEp, 30 sn, anlatım yok, müzik elif/assets/muzik.m4a)
+Bölümü JSON olarak yaz (örnek: `studio3d/elif-3d/ornek_bolum.json`):
+- `label` "BÖLÜM N · AD", `hook` [satır1, satır2], `dur` 30, `vote` {q,a,b,win} (önceki oylama kartı), `question` {q,a,b} (yeni A/B; "|" satır böler)
+- `scenes`: [{a,b (sn), set, cam, elif, expr, clock, sub, state, card}]
+  - set: dis (rasathane dışı) · kubbe (içi: teleskop, monitör, yer kapağı) · bodrum (1580 haritaları, defter, merdiven) · tunel (çentikler + "E.") · kapi (şifreli kapı, "Hatırla.")
+  - cam: genis · yakin · elif (Elif'e) · detay (dis: paspas; kubbe: monitör; bodrum: defter; tunel: çentik; kapi: tuş takımı) · ust (dis: pencere; kubbe: yer kapağı; bodrum: merdiven; tunel: tünel sonu; kapi: "Hatırla.") · goz (kubbe: teleskop merceği)
+  - elif: on (önden) · arka (sırttan) · yok ; expr: neutral, nervous, shock, stern, smile, relief, pained … ; state.elif_x / state.elif_z ([a,b] → yürür)
+  - state (iki sayılı dizi [a,b] sahne boyunca animasyon): dis {isik}, kubbe {kubbe_acik, teleskop 0 gök/1 Elif'e döner, goz, ekran "SATIR|SATIR", kapak, isik},
+    bodrum {defter "satır|satır" ya da false, harita (1 → arkasında tünel), tunel_acik, isik}, tunel {centik}, kapi {kod "1580", yaz (tuşlanır), ok, acik}
+  - sub: [["metin ", 0], ["sarı vurgu", 1]] ("|" yeni satır) ; card: "oy" (önceki oylama sonucu, KAZANDI) / "soru" (yeni A/B)
+- Render: `node scripts/render-ep.mjs /tmp/elifN.json /tmp/elifN_v.mp4` (≈ 12-18 dk), sonra
+  `ffmpeg -y -i /tmp/elifN_v.mp4 -i <repo>/elif/assets/muzik.m4a -map 0:v -map 1:a -af "afade=t=out:st=29:d=1,loudnorm=I=-14:TP=-1.5" -c:v libx264 -crf 21 -pix_fmt yuv420p -c:a aac -b:a 160k -t 30 -movflags +faststart videos/YYYY-MM-DD-elif-bN.mp4`
+- Yeni mekân/eşya gerekirse studio3d/elif-3d/src/world.ts'e ekle (kodla, aynı stil), repoya geri kopyala ve commit et.
