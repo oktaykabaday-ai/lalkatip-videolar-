@@ -1,0 +1,141 @@
+{
+ "total": 1647,
+ "hook": [
+  "KAZANDIĞI HER ŞEYİ",
+  "TEKRAR MASAYA KOYDU"
+ ],
+ "hookEnd": 66,
+ "scenes": [
+  {
+   "type": "kapi",
+   "params": {
+    "isik": 1
+   },
+   "text": "Ertesi gece Kenan yine o kapıdaydı. Bu kez kapı onu bekliyordu.",
+   "a": 0,
+   "b": 203,
+   "vo": 70,
+   "vlen": 122
+  },
+  {
+   "type": "felek",
+   "params": {
+    "soz": "Bu gece neyini koyuyorsun?"
+   },
+   "text": "Felek hiç kalkmadan konuştu: Dün şanslıydın. Bu gece neyini koyuyorsun?",
+   "a": 203,
+   "b": 353,
+   "vo": 207,
+   "vlen": 134
+  },
+  {
+   "type": "masa",
+   "params": {
+    "bahis": "HER ŞEY",
+    "fis": 1
+   },
+   "text": "Kenan dün kazandığı her şeyi masaya itti. Hepsini.",
+   "a": 353,
+   "b": 473,
+   "vo": 356,
+   "vlen": 106
+  },
+  {
+   "type": "felek",
+   "params": {
+    "soz": ""
+   },
+   "text": "Felek desteyi uzattı. Kenan karıştırdı. Uzun uzun. Çok uzun.",
+   "a": 473,
+   "b": 620,
+   "vo": 477,
+   "vlen": 132
+  },
+  {
+   "type": "yen",
+   "params": {
+    "ipucu": 2
+   },
+   "text": "Parmakları kartların kenarında gezindi. Sanki bir şey okuyordu.",
+   "a": 620,
+   "b": 751,
+   "vo": 624,
+   "vlen": 115
+  },
+  {
+   "type": "kartlar",
+   "params": {
+    "felek": [
+     "Q♣",
+     "Q♦",
+     "Q♠"
+    ],
+    "kenan": [
+     "7♥",
+     "7♦",
+     "7♣",
+     "7♠"
+    ],
+    "kazanan": "kenan"
+   },
+   "text": "Felek üç kız açtı. Masada fısıltılar yükseldi. Kenan tek tek çevirdi: yedi, yedi, yedi... ve yedi.",
+   "a": 751,
+   "b": 1010,
+   "vo": 754,
+   "vlen": 245
+  },
+  {
+   "type": "odul",
+   "params": {
+    "esya": "altin",
+    "yazi": "BİR ÇANTA ALTIN"
+   },
+   "text": "Bir çanta altın. Kenan'ın ömrü boyunca görmediği kadar.",
+   "a": 1010,
+   "b": 1126,
+   "vo": 1014,
+   "vlen": 101
+  },
+  {
+   "type": "kapi",
+   "params": {},
+   "text": "O gece eve yürürken, borçlu olduğu adamlar ona yol verdi.",
+   "a": 1126,
+   "b": 1247,
+   "vo": 1130,
+   "vlen": 106
+  },
+  {
+   "type": "felek",
+   "params": {
+    "soz": "Şans seni seviyor, Kenan.",
+    "gulumse": 1
+   },
+   "text": "Felek arkasından fısıldadı: Şans seni seviyor, Kenan.",
+   "a": 1247,
+   "b": 1358,
+   "vo": 1250,
+   "vlen": 96
+  },
+  {
+   "type": "felek",
+   "params": {
+    "soz": "Ama şans, borç verir."
+   },
+   "text": "Ama Kenan son cümleyi duymadı: Şans, borç verir.",
+   "a": 1358,
+   "b": 1481,
+   "vo": 1361,
+   "vlen": 108
+  },
+  {
+   "type": "oylama",
+   "params": {},
+   "text": "Sence bu şans mı, yoksa başka bir şey mi? Yorumlara yaz.",
+   "a": 1481,
+   "b": 1647,
+   "vo": 1484,
+   "vlen": 103
+  }
+ ]
+}

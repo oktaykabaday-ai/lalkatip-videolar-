@@ -11,10 +11,10 @@ import { NOINK } from "../bridge/ink";
 
 export const FPS = 30;
 export const TOTAL = 360;
-type V3 = [number, number, number];
-const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
-const glide = (u: number) => { const x = clamp01(u); return x * x * x * (x * (6 * x - 15) + 10); };
-const lerp3 = (a: V3, b: V3, t: number): V3 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+export type V3 = [number, number, number];
+export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
+export const glide = (u: number) => { const x = clamp01(u); return x * x * x * (x * (6 * x - 15) + 10); };
+export const lerp3 = (a: V3, b: V3, t: number): V3 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 
 // ---------------- shots ----------------
 export type Shot = { id: number; a: number; b: number };
@@ -51,15 +51,15 @@ export const camAt = (f: number): Cam => {
 };
 
 // ---------------- painted textures ----------------
-const canvas = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void, repeat?: [number, number]) => {
+export const canvas = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void, repeat?: [number, number]) => {
   const c = document.createElement("canvas"); c.width = w; c.height = h;
   draw(c.getContext("2d")!);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   if (repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...repeat); }
   return t;
 };
-const rnd = (k: number) => { const x = Math.sin(k * 127.1) * 43758.5453; return x - Math.floor(x); };
-const floorTex = () => canvas(1024, 1024, (g) => {
+export const rnd = (k: number) => { const x = Math.sin(k * 127.1) * 43758.5453; return x - Math.floor(x); };
+export const floorTex = () => canvas(1024, 1024, (g) => {
   g.fillStyle = "#5a3a26"; g.fillRect(0, 0, 1024, 1024);
   for (let i = 0; i < 8; i++) {
     g.fillStyle = ["#5e3d28", "#553722", "#61402a", "#593925"][i % 4]; g.fillRect(0, i * 128, 1024, 124);
@@ -68,7 +68,7 @@ const floorTex = () => canvas(1024, 1024, (g) => {
     for (let k = 0; k < 14; k++) { g.strokeStyle = "rgba(40,24,14,.25)"; g.lineWidth = 2; g.beginPath(); const y = i * 128 + 10 + rnd(i * 31 + k) * 100; g.moveTo(0, y); g.bezierCurveTo(300, y + 6, 700, y - 6, 1024, y + 3); g.stroke(); }
   }
 }, [3, 3]);
-const wallTex = () => canvas(512, 1024, (g) => {
+export const wallTex = () => canvas(512, 1024, (g) => {
   g.fillStyle = "#2f4a3e"; g.fillRect(0, 0, 512, 1024);                  // koyu yeşil duvar kâğıdı
   for (let x = 0; x < 512; x += 64) { g.fillStyle = "#2a4237"; g.fillRect(x, 0, 30, 1024); }
   for (let y = 40; y < 640; y += 96) for (let x = 32; x < 512; x += 64) { g.fillStyle = "#3a5a4a"; g.beginPath(); g.arc(x, y + (x % 128 ? 48 : 0), 9, 0, 7); g.fill(); }
@@ -76,7 +76,7 @@ const wallTex = () => canvas(512, 1024, (g) => {
   g.fillStyle = "#3a2318"; for (let x = 0; x < 512; x += 128) g.fillRect(x, 640, 6, 384);
   g.fillStyle = "#1c110b"; g.fillRect(0, 636, 512, 10); g.fillRect(0, 1004, 512, 20);
 }, [6, 1]);
-const feltTex = () => canvas(1024, 1024, (g) => {
+export const feltTex = () => canvas(1024, 1024, (g) => {
   const r = g.createRadialGradient(512, 512, 60, 512, 512, 520);
   r.addColorStop(0, "#2f9a5c"); r.addColorStop(0.75, "#237a48"); r.addColorStop(1, "#18573a");
   g.fillStyle = r; g.fillRect(0, 0, 1024, 1024);
@@ -85,23 +85,23 @@ const feltTex = () => canvas(1024, 1024, (g) => {
   g.font = "bold 54px serif"; g.fillStyle = "rgba(230,214,160,.5)"; g.textAlign = "center"; g.fillText("SON EL", 512, 540);
 });
 const SUIT: Record<string, string> = { "♠": "#141414", "♣": "#141414", "♥": "#c8102e", "♦": "#c8102e" };
-const cardTex = (rank: string, suit: string) => canvas(256, 360, (g) => {
+export const cardTex = (rank: string, suit: string) => canvas(256, 360, (g) => {
   g.fillStyle = "#fbf6ea"; g.beginPath(); g.roundRect(4, 4, 248, 352, 22); g.fill();
   g.lineWidth = 6; g.strokeStyle = "#241726"; g.stroke();
   g.fillStyle = SUIT[suit]; g.font = "bold 64px serif"; g.textAlign = "left"; g.fillText(rank, 22, 74); g.font = "54px serif"; g.fillText(suit, 24, 128);
   g.textAlign = "center"; g.font = "170px serif"; g.fillText(suit, 128, 262);
 });
-const backTex = () => canvas(256, 360, (g) => {
+export const backTex = () => canvas(256, 360, (g) => {
   g.fillStyle = "#fbf6ea"; g.beginPath(); g.roundRect(4, 4, 248, 352, 22); g.fill(); g.lineWidth = 6; g.strokeStyle = "#241726"; g.stroke();
   g.fillStyle = "#8e1b24"; g.beginPath(); g.roundRect(22, 22, 212, 316, 12); g.fill();
   g.strokeStyle = "#d8b25a"; g.lineWidth = 3; for (let i = -10; i < 20; i++) { g.beginPath(); g.moveTo(22 + i * 22, 22); g.lineTo(22 + i * 22 + 316, 338); g.stroke(); g.beginPath(); g.moveTo(22 + i * 22 + 316, 22); g.lineTo(22 + i * 22, 338); g.stroke(); }
 });
 
 // ---------------- characters ----------------
-const FELEK: Outfit = { jacket: "#22222c", pants: "#17171d", boots: INK, hat: "tophat", moustache: "#1b120e", buttons: "#d4ad52", build: "stout", skin: "#efcfb0" };
-const KENAN: Outfit = { jacket: "#7b4a2c", pants: "#2c3340", boots: "#3a2a20", hat: "hair", hair: "#2a1c14", skin: "#f3c79c" };
-const texCache = new Map<string, THREE.CanvasTexture>();
-const charTex = (o: Outfit, key: string, expr: Expr, blink: number, seed: number) => {
+export const FELEK: Outfit = { jacket: "#22222c", pants: "#17171d", boots: INK, hat: "tophat", moustache: "#1b120e", buttons: "#d4ad52", build: "stout", skin: "#efcfb0" };
+export const KENAN: Outfit = { jacket: "#7b4a2c", pants: "#2c3340", boots: "#3a2a20", hat: "hair", hair: "#2a1c14", skin: "#f3c79c" };
+export const texCache = new Map<string, THREE.CanvasTexture>();
+export const charTex = (o: Outfit, key: string, expr: Expr, blink: number, seed: number) => {
   const k = `${key}|${expr}|${blink.toFixed(2)}`;
   let t = texCache.get(k);
   if (!t) {
@@ -110,7 +110,7 @@ const charTex = (o: Outfit, key: string, expr: Expr, blink: number, seed: number
   }
   return t;
 };
-const blinkAt = (f: number, seed: number) => {
+export const blinkAt = (f: number, seed: number) => {
   const period = 48 + Math.floor(rnd(seed) * 30), ph = (f + seed * 17) % period;
   return ph < 4 ? [0.5, 1, 1, 0.5][ph] : 0;
 };
