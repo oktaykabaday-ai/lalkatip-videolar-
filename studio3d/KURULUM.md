@@ -27,9 +27,16 @@ node scripts/bridge-stills.mjs out/bridge/test_ 100,700 0.5
 Render API'sinde `browserExecutable: process.env.CHROME`, `chromiumOptions: { gl: "angle" }` kullan.
 (Yol değişmişse: `ls /opt/pw-browsers/` ya da `which google-chrome`.)
 
-## Kenney 3D modelleri
-`node scripts/get-models.mjs` kenney.nl'den indirir; o site de ENGELLİ (29 Kas). Oktay izin listesine kenney.nl ekledi;
-yeni oturumda tekrar dene. Olmazsa modeller olmadan render çalışır (eşyalar kodla çizilir).
+## Kenney 3D modelleri (CC0) — REPODA HAZIR
+kenney.nl engelli olduğu için Oktay iki paketi indirip yükledi (29 Kas). Modeller repoda: studio3d/kenney/
+(fantasy-town-kit: 167 glb + Textures/colormap.png; nature-kit: 329 glb). Stüdyoya kopyala:
+```bash
+K=<repo>/studio3d/kenney; D=~/studio3d/claude-animated-shorts/studio/public/bridge/kenney
+mkdir -p $D/Textures && cp $K/fantasy-town-kit/*.glb $D/ && cp $K/fantasy-town-kit/Textures/colormap.png $D/Textures/
+for f in $K/nature-kit/*.glb; do b=$(basename $f); [ -e $D/$b ] || cp $f $D/; done
+node scripts/get-models.mjs   # "all 26 models already in ..." demeli
+```
+Lisans: CC0 (License.txt klasörlerde), ticari kullanım serbest.
 
 ## Notlar
 - Bir kare birkaç saniye; 60 sn video saatler sürebilir. 12:00/18:00 görevlerine koymadan önce süreyi ölç.
