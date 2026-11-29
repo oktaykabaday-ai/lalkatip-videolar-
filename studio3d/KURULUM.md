@@ -53,3 +53,9 @@ node scripts/render-timed.mjs KumarbazTest out/kumarbaz/test.mp4 1 2            
 - ÖLÇÜM: 14 sn (420 kare) 1080x1920, concurrency 2 → 20 dk 39 sn = 2,95 sn/kare (~88x gerçek zaman, 2 CPU, yazılım GL).
   → 60 sn bölüm ≈ 88 dk. 18:00 görevinde 3D için en az 2 saat pay bırak ya da önceden render et.
 - Bilinen eksikler: ses/müzik yok; kartlar sahnesinde kamera döndükçe Kenan'ın asları kadraj dışına kayıyor; Felek fazla karanlık olabilir.
+
+## Kumarbaz B1 tam 3D (29 Kas 2026, 17:15) — `videos/2026-11-29-kumarbaz-b1-3d.mp4`
+- 13 sahne; ses = 2D B1'in ses kanalı (sahne başları 2D videodaki karartmalardan ölçüldü, story.ts `S`). İpucu (as köşesi) 0:36.9-0:37.5.
+- 3D 720x1280 çizilip (inputProps dpr, varsayılan 0.667) 1080x1920'ye büyütülüyor; yazılar DOM'da tam çözünürlük.
+- ÖLÇÜM: 59 sn (1774 kare) → 36,5 dk = 1,24 sn/kare (tam çözünürlükte 2,95 sn/kare idi). 18:00 için en geç 17:00'de başlat.
+- Ses bindirme: `ffmpeg -i video.mp4 -i <2D bölüm>.mp4 -map 0:v:0 -map 1:a:0 -c:v libx264 -crf 20 -c:a copy -shortest out.mp4`
