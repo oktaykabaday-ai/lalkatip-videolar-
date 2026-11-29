@@ -27,27 +27,35 @@ node scripts/bridge-stills.mjs out/bridge/test_ 100,700 0.5
 Render API'sinde `browserExecutable: process.env.CHROME`, `chromiumOptions: { gl: "angle" }` kullan.
 (Yol değişmişse: `ls /opt/pw-browsers/` ya da `which google-chrome`.)
 
-## Kenney 3D modelleri (CC0) — REPODA HAZIR
-kenney.nl engelli olduğu için Oktay iki paketi indirip yükledi (29 Kas). Modeller repoda: studio3d/kenney/
-(fantasy-town-kit: 167 glb + Textures/colormap.png; nature-kit: 329 glb). Stüdyoya kopyala:
-```bash
-K=<repo>/studio3d/kenney; D=~/studio3d/claude-animated-shorts/studio/public/bridge/kenney
-mkdir -p $D/Textures && cp $K/fantasy-town-kit/*.glb $D/ && cp $K/fantasy-town-kit/Textures/colormap.png $D/Textures/
-for f in $K/nature-kit/*.glb; do b=$(basename $f); [ -e $D/$b ] || cp $f $D/; done
-node scripts/get-models.mjs   # "all 26 models already in ..." demeli
-```
-Lisans: CC0 (License.txt klasörlerde), ticari kullanım serbest.
+## Kenney 3D modelleri
+`node scripts/get-models.mjs` kenney.nl'den indirir; o site de ENGELLİ (29 Kas). Oktay izin listesine kenney.nl ekledi;
+yeni oturumda tekrar dene. Olmazsa modeller olmadan render çalışır (eşyalar kodla çizilir).
+- 29 Kas 15:55 yeni oturumda TEKRAR denendi: kenney.nl hâlâ 403 ("no rule allows this host"). İzin henüz etkili değil.
+- Not: Node fetch proxy kullanmıyor; izin açılınca `NODE_USE_ENV_PROXY=1 node scripts/get-models.mjs` ile çalıştır.
 
 ## Notlar
 - Bir kare birkaç saniye; 60 sn video saatler sürebilir. 12:00/18:00 görevlerine koymadan önce süreyi ölç.
 - Kumarbaz 3D denemesi için: kumarbaz/bolumler.py sahneleri (kapı, masa, felek, kartlar, ödül...) 3D'ye çevrilecek;
   ilk test: Bölüm 1'den 3-4 sahne, ses kumarbaz/ ile aynı (Speko Kaan).
 
-## Kumarbaz 3D (29 Kas deneme)
-- Kod: studio3d/kumarbaz/kworld.ts + Kumarbaz.tsx → stüdyoda src/videos/kumarbaz/ altına kopyala; src/Root.tsx'e ekle:
-  `import { KumarbazShort, KUMARBAZ_FRAMES } from "./videos/kumarbaz/Kumarbaz";` ve
-  `<Composition id="Kumarbaz3D" component={KumarbazShort} durationInFrames={KUMARBAZ_FRAMES} fps={30} width={1080} height={1920} />`
-- Bridge modüllerini (ink, lensblur, grade, shade, cast/Actor, toon/Pen) yeniden kullanır; dünya ve kamera kworld.ts'de.
-- Render: `npx remotion render src/index.ts Kumarbaz3D out/kb/video.mp4 --codec h264 --crf 18 --browser-executable $CHROME --gl angle --concurrency 2`
-  2 çekirdekte 12 sn (360 kare) ≈ 33 dk. Sonra müzik: ffmpeg -map 0:v:0 -map 1:a:0 (Remotion sessiz ses izi yazar).
-- Arka plan işlemleri sohbet bitince durur: render'ı ön planda bekle (sleep döngüsü) ya da kısa parçalar halinde al.
+## Kumarbaz 3D testi (29 Kas 2026) — `studio3d/kumarbaz-3d/`
+Kurulumdan sonra kodu stüdyoya kopyala ve kaydet:
+```bash
+S=~/studio3d/claude-animated-shorts/studio; R=<repo>/studio3d/kumarbaz-3d
+mkdir -p $S/src/videos/kumarbaz && cp $R/src/* $S/src/videos/kumarbaz/ && cp $R/scripts/* $S/scripts/
+# src/Root.tsx'e ekle: import { KumarbazTest, KUMARBAZ_FRAMES } from "./videos/kumarbaz/Kumarbaz";
+#   <Composition id="KumarbazTest" component={KumarbazTest} durationInFrames={KUMARBAZ_FRAMES} fps={30} width={1080} height={1920} />
+node scripts/bridge-stills.mjs out/kumarbaz/x_ 60,190,265,395 0.5 KumarbazTest      # 4 kare ~1 dk
+node scripts/render-timed.mjs KumarbazTest out/kumarbaz/test.mp4 1 2                # video + süre ölçümü
+```
+- Sahneler (B1): masa (geniş, dönen) → felek (gölgede, gülümser) → fiş (Kenan son parayı atar) → kartlar (K♠K♥ vs A♠A♦ açılır).
+- Eşyalar tamamen kodla (Kenney yok). Karakterler bridge toon.ts kartları (Kenan kahverengi ceket, Felek beyaz takım + bıyık).
+- ÖLÇÜM: 14 sn (420 kare) 1080x1920, concurrency 2 → 20 dk 39 sn = 2,95 sn/kare (~88x gerçek zaman, 2 CPU, yazılım GL).
+  → 60 sn bölüm ≈ 88 dk. 18:00 görevinde 3D için en az 2 saat pay bırak ya da önceden render et.
+- Bilinen eksikler: ses/müzik yok; kartlar sahnesinde kamera döndükçe Kenan'ın asları kadraj dışına kayıyor; Felek fazla karanlık olabilir.
+
+## Kumarbaz B1 tam 3D (29 Kas 2026, 17:15) — `videos/2026-11-29-kumarbaz-b1-3d.mp4`
+- 13 sahne; ses = 2D B1'in ses kanalı (sahne başları 2D videodaki karartmalardan ölçüldü, story.ts `S`). İpucu (as köşesi) 0:36.9-0:37.5.
+- 3D 720x1280 çizilip (inputProps dpr, varsayılan 0.667) 1080x1920'ye büyütülüyor; yazılar DOM'da tam çözünürlük.
+- ÖLÇÜM: 59 sn (1774 kare) → 36,5 dk = 1,24 sn/kare (tam çözünürlükte 2,95 sn/kare idi). 18:00 için en geç 17:00'de başlat.
+- Ses bindirme: `ffmpeg -i video.mp4 -i <2D bölüm>.mp4 -map 0:v:0 -map 1:a:0 -c:v libx264 -crf 20 -c:a copy -shortest out.mp4`
