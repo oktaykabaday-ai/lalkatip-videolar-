@@ -42,3 +42,12 @@ Lisans: CC0 (License.txt klasörlerde), ticari kullanım serbest.
 - Bir kare birkaç saniye; 60 sn video saatler sürebilir. 12:00/18:00 görevlerine koymadan önce süreyi ölç.
 - Kumarbaz 3D denemesi için: kumarbaz/bolumler.py sahneleri (kapı, masa, felek, kartlar, ödül...) 3D'ye çevrilecek;
   ilk test: Bölüm 1'den 3-4 sahne, ses kumarbaz/ ile aynı (Speko Kaan).
+
+## Kumarbaz 3D (29 Kas deneme)
+- Kod: studio3d/kumarbaz/kworld.ts + Kumarbaz.tsx → stüdyoda src/videos/kumarbaz/ altına kopyala; src/Root.tsx'e ekle:
+  `import { KumarbazShort, KUMARBAZ_FRAMES } from "./videos/kumarbaz/Kumarbaz";` ve
+  `<Composition id="Kumarbaz3D" component={KumarbazShort} durationInFrames={KUMARBAZ_FRAMES} fps={30} width={1080} height={1920} />`
+- Bridge modüllerini (ink, lensblur, grade, shade, cast/Actor, toon/Pen) yeniden kullanır; dünya ve kamera kworld.ts'de.
+- Render: `npx remotion render src/index.ts Kumarbaz3D out/kb/video.mp4 --codec h264 --crf 18 --browser-executable $CHROME --gl angle --concurrency 2`
+  2 çekirdekte 12 sn (360 kare) ≈ 33 dk. Sonra müzik: ffmpeg -map 0:v:0 -map 1:a:0 (Remotion sessiz ses izi yazar).
+- Arka plan işlemleri sohbet bitince durur: render'ı ön planda bekle (sleep döngüsü) ya da kısa parçalar halinde al.
