@@ -1,0 +1,23 @@
+{
+ "etiket": "BUNU BİLİYOR MUYDUN?",
+ "sarki": "kaybedenin-sesini",
+ "kaynak": "Kaynak: Cell (2024), Wrangel Adası mamut genomları",
+ "ortam": "col",
+ "hook": ["PİRAMİTLER YAPILIRKEN", "MAMUTLAR HÂLÂ YAŞIYORDU"],
+ "final": {"soru": "SENCE SON MAMUTLARI NE YOK ETTİ?"},
+ "sahneler": [
+  {"cumle": "Mısırlılar piramitleri yaparken, dünyada hâlâ mamutlar yaşıyordu.", "ortam": "col",
+   "kamera": {"tip": "orbit", "hedef": [0, 1.3, 0], "r": 6, "h": 2.2, "aci": [-20, 10]},
+   "nesneler": [{"n": "piramit", "s": 1.6}, {"n": "piramit", "x": -3, "z": -2.5, "s": 1.1}, {"n": "img:mamut.png", "x": 2.4, "z": 1.2, "h": 2.2, "belir": 0.4}]},
+  {"cumle": "Sibirya'nın kuzeyindeki Wrangel Adası'nda, son bir mamut sürüsü hayatta kaldı.", "ortam": "buz",
+   "kamera": {"tip": "push", "hedef": [0, 1.2, 0], "r": 5, "h": 2, "aci": [10, 10]},
+   "nesneler": [{"n": "kure", "lat": 71, "lon": 180, "s": 1.2, "yazi": "WRANGEL ADASI"}]},
+  {"cumle": "Keops Piramidi yaklaşık 4.500 yıl önce yapıldı. Son mamutlar ise yaklaşık 4.000 yıl önce öldü.", "ortam": "studyo",
+   "kamera": {"tip": "orbit", "hedef": [0, 1.3, 0], "r": 5, "h": 2, "aci": [-12, 12]},
+   "nesneler": [{"n": "cubuk", "x": -1.2, "h": 2.8, "renk": "#d9a860", "yazi": "4500 YIL"}, {"n": "cubuk", "x": 1.2, "h": 2.4, "renk": "#8ab8e0", "yazi": "4000 YIL"}],
+   "sayac": {"deger": "500", "birim": "YIL FARK"}},
+  {"cumle": "Sence son mamutları ne yok etti? Yorumlara yaz. Beğenmeyi ve abone olmayı unutma.", "ortam": "gece",
+   "kamera": {"tip": "yakin", "hedef": [0, 1.4, 0], "r": 5, "h": 1.8, "aci": [0, 20]},
+   "nesneler": [{"n": "soru", "s": 1.2}, {"n": "img:mamut.png", "x": 2.2, "z": -1, "h": 2}]}
+ ]
+}

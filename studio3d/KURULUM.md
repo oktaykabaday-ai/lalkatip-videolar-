@@ -87,3 +87,18 @@ Bölümü JSON olarak yaz (örnek: `studio3d/elif-3d/ornek_bolum.json`):
 - Render: `node scripts/render-ep.mjs /tmp/elifN.json /tmp/elifN_v.mp4` (≈ 12-18 dk), sonra
   `ffmpeg -y -i /tmp/elifN_v.mp4 -i <repo>/elif/assets/muzik.m4a -map 0:v -map 1:a -af "afade=t=out:st=29:d=1,loudnorm=I=-14:TP=-1.5" -c:v libx264 -crf 21 -pix_fmt yuv420p -c:a aac -b:a 160k -t 30 -movflags +faststart videos/YYYY-MM-DD-elif-bN.mp4`
 - Yeni mekân/eşya gerekirse studio3d/elif-3d/src/world.ts'e ekle (kodla, aynı stil), repoya geri kopyala ve commit et.
+
+### Merak videosu (öğlen, MerakEp) — 3D
+1. Senaryo JSON yaz (örnek: `studio3d/merak-3d/ornek_senaryo.json`): etiket, sarki (songs/ dosya adı, uzantısız), kaynak, ortam, hook [2 satır], final {soru}, sahneler [{cumle, ortam, kamera, nesneler, sayac?, kutu?}]. Son sahne = final soru cümlesi.
+   - ortam: studyo · gece · col · buz · orman · deniz
+   - kamera: {tip: orbit|push|dolly|ust|yakin, hedef [x,y,z], r (≈ sahne genişliği, m), h (yükseklik), aci [başlangıç, bitiş derece], fov?, blur?}
+   - nesneler: {n, x, z, y?, s (ölçek), rot (derece), renk, yazi (üstünde etiket), belir (0-1: sahnenin o anında belirir), yuru [x,z] (sahne boyunca oraya yürür)}
+     n = piramit · kule · sutun · dag · kure (lat, lon → iğne) · gezegen · ay · gunes · saat · kum_saati · kitap · sandik · ev · cubuk (h = yükseklik, karşılaştırma) · pano (yazi) · soru · insan (v = 0..7 kıyafet)
+       · "kenney:nature-kit/<ad>" / "kenney:fantasy-town-kit/<ad>" (studio3d/kenney/ altındaki .glb adları: ağaç, kaya, kaktüs, kamp ateşi, kano, çit, çeşme, kale duvarı…)
+       · "img:<dosya>.png" — konuya özel şey (hayvan, alet, kişi silueti…) PIL ile şeffaf PNG çiz (kalın koyu kontur, düz renk), h = yüksekliği (m); --img-dir'e koy.
+   - sayac {deger: "6000", birim: "YIL"} → büyük sayaç; kutu "kısa bilgi" → bilgi kutusu.
+2. Sesler: her sahnenin cumle'si → Speko (Kaan) → /tmp/mk/s00.wav, s01.wav …
+3. `python3 studio3d/merak-3d/build_merak.py --senaryo /tmp/merak.json --ses /tmp/mk --json /tmp/merak_ep.json --wav /tmp/merak.wav --img-dir /tmp/mk_img`
+4. Stüdyoda kontrol kareleri: `node scripts/render-ep.mjs /tmp/merak_ep.json /tmp/m_ <kareler>` → bak (nesne kadrajda mı, etiket başlığa biniyor mu, boş sahne var mı); düzelt.
+5. Video: `node scripts/render-ep.mjs /tmp/merak_ep.json /tmp/merak_v.mp4` (≈ 1,2 sn/kare → 50 sn video ≈ 30 dk)
+6. Ses bindir: `ffmpeg -y -i /tmp/merak_v.mp4 -i /tmp/merak.wav -map 0:v -map 1:a -c:v libx264 -crf 21 -maxrate 5M -bufsize 10M -pix_fmt yuv420p -af loudnorm=I=-14:TP=-1.0:LRA=11 -c:a aac -b:a 192k -shortest -movflags +faststart videos/YYYY-MM-DD-oglen-ad.mp4`

@@ -7,7 +7,7 @@ const { renderMedia, renderStill, selectComposition } = await import("@remotion/
 const path = await import("node:path");
 const [json, out, frames, conc = "2"] = process.argv.slice(2);
 const ep = JSON.parse(fs.readFileSync(json, "utf8"));
-const id = process.env.COMP || (ep.series === "elif" ? "ElifEp" : "KumarbazEp");
+const id = process.env.COMP || ({ elif: "ElifEp", merak: "MerakEp" }[ep.series] ?? "KumarbazEp");
 const inputProps = { ep, dpr: Number(process.env.DPR || 0.667) };
 const browserExecutable = process.env.CHROME || null, chromiumOptions = { gl: "angle" };
 const t0 = Date.now();
