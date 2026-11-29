@@ -11,6 +11,12 @@ OUT = sys.argv[2] if len(sys.argv) > 2 else '/tmp/elif_bolum6.mp4'
 KOD = '1580' if KAZANAN == 'A' else '0300'
 
 S17, S22, S11 = L('b_17.png'), L('b_22.png'), L('b_11.png')
+# not kartı B2'de yazılırken kalmıştı ("Ho / E") -> tam yazıyı yeniden yaz
+_nd = ImageDraw.Draw(S11)
+_nd.rectangle((190, 462, 890, 896), fill=(238, 231, 215))
+_nd.line([(190, 680), (890, 680)], fill=(215, 208, 192), width=3)
+_nd.text((540, 590), 'Hoş geldin', font=F(HAND, 120), fill=(35, 45, 110), anchor='mm')
+_nd.text((540, 780), 'Elif', font=F(HAND, 130), fill=(35, 45, 110), anchor='mm')
 # f_6: dış cephe. Yürüyen figür en altta; baked altyazıyı (y~1480-1580) bulanıklaştır, sahneyi 520px yukarı kaydır
 _raw = Image.open(os.path.join(A, 'f_6.png')).convert('RGB').resize((W, H))
 _box = (0, 1280, W, 1556); _reg = _raw.crop(_box)

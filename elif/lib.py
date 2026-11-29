@@ -260,7 +260,7 @@ def vote_win(q, winner):
     lose_y, win_y = (900, 520) if winner == 'A' else (520, 900)
     d.rounded_rectangle((110, lose_y, 970, lose_y + 280), 40, fill=(0, 0, 0, 150))
     d.rounded_rectangle((100, win_y - 10, 980, win_y + 290), 44, outline=YEL + (255,), width=12)
-    d.text((540, 1250), 'KAZANDI', font=F(BLK, 70), fill=YEL, anchor='mm')
+    d.text((540, win_y - 52), 'KAZANDI', font=F(BLK, 60), fill=YEL, anchor='mm')
     return im
 
 def flash(im, lt, fi):
