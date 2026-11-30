@@ -6,9 +6,12 @@ B4 "Aşağıda" (27 Kas, oylama İNSİN): merdivenden iner, duvarda yıldız har
 B5 "Çıkış" (28 Kas, oylama ÇIKIŞI ARA): kapak kilitli; haritalardan biri rüzgârla kıpırdar → arkasında tünel, duvarda çentikler + "E."; sonunda 4 haneli şifreli kapı, üstünde "Hatırla." Soru: A 1580 / B 0300. Script: /home/claude/scripts/elif_b5.py
 B6 "Hatırla" (29 Kas, B5 oylaması 1580 varsayıldı — Oktay oyu söylemedi): 1-5-8-0 girildi, kilit açıldı; kapı dışarı değil RASATHANENİN İÇİNE açıldı. Saat 02.40 (gece baştan). Pencereden: dışarıdan biri rasathaneye yürüyor (B2'deki 02.40 sahnesi). Elif ışığı söndürdü — B2'de "pencerede ışık yanıyordu, o yaklaşınca söndü" anının açıklaması: içerideki de Elif'ti. Kapıdaki "Hoş geldin Elif" notunun el yazısı onun. Duvardaki çentikler = kaçıncı tur olduğu. Soru: A DİĞER ELİF'İ UYAR / B SAKLAN VE İZLE. Script: elif/b6.py
 
+B7 "Uyarı" (30 Kas, 3D; B6 oylamasında oy bulunamadı → UYAR seçildi): kapı içeriye açılmıştı; 02.41 Elif pencereye koştu, 02.42 camı tıklattı ama dışarıdaki Elif duymadı. 02.43 kubbedeki monitör kendiliğinden yandı: "ONU UYARMA. BEN DE DENEDİM." 02.44 diğer Elif paspasa ulaştı (B2 ile aynı an). Soru: A KENDİNİ GÖSTER / B MESAJA CEVAP YAZ. JSON: studio3d/elif-3d/bolumler/b7.json
+
 ## KESİN GERÇEKLER (çelişme!)
 - Elif: sarı mont, uzun kahverengi saç, kırmızı toka. Rasathane: kubbeli, tek ışıklı pencere (sol), tahta kapı, paspas "HOŞ GELDİNİZ", altında anahtar + not.
 - Saatler: 02.40 yaklaşma, 02.44 paspas, 02.58 kubbe açılır, 03.00 ekran (TELESKOP-KAM1, tarih 02.12.2026) + kural "03.00'te teleskoba bakma", 03.01 mesaj "Doğru seçim. Bakan herkes gitti.", 03.03 kapak, 03.04 merdiven, aşağıda 1580 haritaları, defter "Eğer bunu okuyorsan, ben başaramadım. — Elif", kapak kilitlendi, tünel (çentikler + "E."), şifreli kapı "Hatırla." -> rasathane içi 02.40 (DÖNGÜ).
+- B7: içeriden cam tıklatılınca dışarıdaki Elif DUYMAZ (ses dışarı geçmiyor). 02.43 monitör mesajı "ONU UYARMA. BEN DE DENEDİM." → mesajı yazan, uyarmayı daha önce denemiş biri (kim olduğu AÇIK SORU; önceki turdaki bir Elif olabilir, henüz söylenmedi).
 - 1580 = Takiyüddin'in İstanbul (Tophane) rasathanesinin yıkıldığı yıl. Gerçek tarih, abartma.
 - Açık sorular (yavaş yavaş çöz, hepsini birden açma): Telefona kim mesaj atıyor? Teleskoba bakanlar nereye "gitti"? 1580 ile bağ ne? Döngüden nasıl çıkılır? Kaçıncı tur (çentik sayısı 9 → her bölüm +1 olabilir)?
 - Ton: gizem/gerilim, şiddet/kan yok, çocuklar da izleyebilir.
