@@ -1,0 +1,394 @@
+{
+ "etiket": "BUNU BİLİYOR MUYDUN?",
+ "sarki": "mesafe",
+ "kaynak": "Kaynak: USGS, Library of Congress, NCAR (P. LeMone)",
+ "ortam": "deniz",
+ "hook": [
+  "BU BULUT",
+  "100 FİL AĞIRLIĞINDA!"
+ ],
+ "final": {
+  "soru": "SENCE BAŞKA NE GÖRÜNDÜĞÜNDEN AĞIR?"
+ },
+ "sahneler": [
+  {
+   "cumle": "Gökyüzündeki o pamuk gibi bulut, aslında yaklaşık yüz fil ağırlığında!",
+   "ortam": "deniz",
+   "kamera": {
+    "tip": "push",
+    "hedef": [
+     0,
+     1.9,
+     0
+    ],
+    "r": 9,
+    "h": 1.7,
+    "aci": [
+     -8,
+     6
+    ]
+   },
+   "nesneler": [
+    {
+     "n": "img:bulut.png",
+     "y": 2.4,
+     "h": 2.6
+    },
+    {
+     "n": "img:fil.png",
+     "x": -1.3,
+     "z": 0.6,
+     "h": 1.2,
+     "belir": 0.35
+    },
+    {
+     "n": "img:fil.png",
+     "x": 1.3,
+     "z": 0.6,
+     "h": 1.2,
+     "belir": 0.5
+    }
+   ]
+  },
+  {
+   "cumle": "Bir kilometre eninde, bir kilometre boyunda ve bir kilometre yüksekliğinde, sıradan bir kümülüs bulutu düşün.",
+   "ortam": "studyo",
+   "kamera": {
+    "tip": "orbit",
+    "hedef": [
+     0,
+     1.6,
+     0
+    ],
+    "r": 6.5,
+    "h": 2.4,
+    "aci": [
+     -25,
+     20
+    ]
+   },
+   "nesneler": [
+    {
+     "n": "img:bulut.png",
+     "y": 1.8,
+     "h": 2.6
+    },
+    {
+     "n": "pano",
+     "x": 0,
+     "z": 1.6,
+     "s": 0.8,
+     "yazi": "1 KM³",
+     "belir": 0.3
+    }
+   ]
+  },
+  {
+   "cumle": "Bilim insanlarına göre bu bulutun her metreküpünde, yaklaşık yarım gram su var.",
+   "ortam": "gece",
+   "kamera": {
+    "tip": "yakin",
+    "hedef": [
+     0,
+     1.4,
+     0
+    ],
+    "r": 4.5,
+    "h": 1.6,
+    "aci": [
+     -10,
+     10
+    ]
+   },
+   "nesneler": [
+    {
+     "n": "img:damla.png",
+     "x": 0,
+     "h": 1.6
+    },
+    {
+     "n": "img:bulut.png",
+     "x": -2.4,
+     "z": -2,
+     "y": 2.4,
+     "h": 1.6
+    }
+   ],
+   "kutu": "1 m³ bulut ≈ 0,5 gram su"
+  },
+  {
+   "cumle": "Bir milyar metreküp, çarpı yarım gram. Sonuç: tam beş yüz ton su!",
+   "ortam": "studyo",
+   "kamera": {
+    "tip": "dolly",
+    "hedef": [
+     0,
+     1.6,
+     0
+    ],
+    "r": 6.5,
+    "h": 1.8,
+    "aci": [
+     -15,
+     15
+    ]
+   },
+   "nesneler": [
+    {
+     "n": "img:bulut.png",
+     "y": 0.5,
+     "h": 2.0
+    },
+    {
+     "n": "kum_saati",
+     "x": 2,
+     "z": 0.8,
+     "s": 0.8
+    }
+   ],
+   "sayac": {
+    "deger": "500",
+    "birim": "TON SU"
+   }
+  },
+  {
+   "cumle": "Bu da kabaca yüz filin ağırlığı demek. Hepsi, başının üstünde süzülüyor.",
+   "ortam": "col",
+   "kamera": {
+    "tip": "orbit",
+    "hedef": [
+     0,
+     1.4,
+     0
+    ],
+    "r": 10,
+    "h": 2.2,
+    "aci": [
+     -12,
+     12
+    ]
+   },
+   "nesneler": [
+    {
+     "n": "img:bulut.png",
+     "y": 1.9,
+     "z": -2.5,
+     "h": 2.4
+    },
+    {
+     "n": "img:fil.png",
+     "x": -2.4,
+     "z": 1.7,
+     "h": 1.3
+    },
+    {
+     "n": "img:fil.png",
+     "x": -0.8,
+     "z": 2.1,
+     "h": 1.3,
+     "belir": 0.1
+    },
+    {
+     "n": "img:fil.png",
+     "x": 0.8,
+     "z": 1.7999999999999998,
+     "h": 1.3,
+     "belir": 0.2
+    },
+    {
+     "n": "img:fil.png",
+     "x": 2.4,
+     "z": 2.0,
+     "h": 1.3,
+     "belir": 0.3
+    },
+    {
+     "n": "img:fil.png",
+     "x": -1.6,
+     "z": 0.19999999999999996,
+     "h": 1.3,
+     "belir": 0.4
+    },
+    {
+     "n": "img:fil.png",
+     "x": 0,
+     "z": 0.0,
+     "h": 1.3,
+     "belir": 0.5
+    },
+    {
+     "n": "img:fil.png",
+     "x": 1.6,
+     "z": 0.19999999999999996,
+     "h": 1.3,
+     "belir": 0.6
+    }
+   ],
+   "sayac": {
+    "deger": "≈100",
+    "birim": "FİL"
+   }
+  },
+  {
+   "cumle": "Peki bu kadar ağır bir şey, neden kafamıza düşmüyor?",
+   "ortam": "gece",
+   "kamera": {
+    "tip": "push",
+    "hedef": [
+     0,
+     1.5,
+     0
+    ],
+    "r": 5,
+    "h": 1.5,
+    "aci": [
+     0,
+     0
+    ]
+   },
+   "nesneler": [
+    {
+     "n": "soru",
+     "s": 1.1
+    },
+    {
+     "n": "img:bulut.png",
+     "x": 0,
+     "z": -3,
+     "y": 2.0,
+     "h": 2.0
+    },
+    {
+     "n": "insan",
+     "x": 1.8,
+     "z": 0.8,
+     "v": 2
+    }
+   ]
+  },
+  {
+   "cumle": "Çünkü o su, trilyonlarca minicik damlacığa dağılmış. Bulut, etrafındaki kuru havadan bile daha hafif.",
+   "ortam": "deniz",
+   "kamera": {
+    "tip": "orbit",
+    "hedef": [
+     0,
+     2,
+     0
+    ],
+    "r": 7,
+    "h": 2.2,
+    "aci": [
+     20,
+     -15
+    ]
+   },
+   "nesneler": [
+    {
+     "n": "img:bulut.png",
+     "y": 2.6,
+     "h": 2.8
+    },
+    {
+     "n": "img:damla.png",
+     "x": -2,
+     "z": 1.6,
+     "y": 1.0,
+     "h": 0.6,
+     "belir": 0.2
+    },
+    {
+     "n": "img:damla.png",
+     "x": -0.7,
+     "z": 1.6,
+     "y": 0.5,
+     "h": 0.6,
+     "belir": 0.3
+    },
+    {
+     "n": "img:damla.png",
+     "x": 0.7,
+     "z": 1.6,
+     "y": 0.8,
+     "h": 0.6,
+     "belir": 0.4
+    },
+    {
+     "n": "img:damla.png",
+     "x": 2,
+     "z": 1.6,
+     "y": 0.4,
+     "h": 0.6,
+     "belir": 0.5
+    }
+   ],
+   "kutu": "Bulut, kuru havadan daha az yoğun → süzülür"
+  },
+  {
+   "cumle": "Ama asıl ilginç olan şu: tek bir yağmur damlası için, bu damlacıklardan yaklaşık bir milyonunun birleşmesi gerekiyor!",
+   "ortam": "studyo",
+   "kamera": {
+    "tip": "yakin",
+    "hedef": [
+     0,
+     1.3,
+     0
+    ],
+    "r": 4.5,
+    "h": 1.4,
+    "aci": [
+     12,
+     -12
+    ]
+   },
+   "nesneler": [
+    {
+     "n": "img:damla.png",
+     "h": 1.8,
+     "belir": 0.15
+    }
+   ],
+   "sayac": {
+    "deger": "1.000.000",
+    "birim": "DAMLACIK = 1 DAMLA"
+   }
+  },
+  {
+   "cumle": "Sence başka hangi şey, göründüğünden çok daha ağır? Yorumlara yaz. Beğenmeyi ve abone olmayı unutma.",
+   "ortam": "gece",
+   "kamera": {
+    "tip": "yakin",
+    "hedef": [
+     0,
+     1.4,
+     0
+    ],
+    "r": 5,
+    "h": 1.8,
+    "aci": [
+     0,
+     20
+    ]
+   },
+   "nesneler": [
+    {
+     "n": "soru",
+     "s": 1.2
+    },
+    {
+     "n": "img:bulut.png",
+     "x": -1.3,
+     "z": -2.5,
+     "y": 1.4,
+     "h": 1.4
+    },
+    {
+     "n": "img:fil.png",
+     "x": 2.2,
+     "z": -1,
+     "h": 1.2
+    }
+   ]
+  }
+ ]
+}
