@@ -117,12 +117,21 @@ export const ElifEpComp: React.FC = () => {
       {gaz && fxs.includes("red") && <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(200,20,40,0.45) 100%)", opacity: 0.6 + 0.4 * Math.sin(f / 4) }} />}
       {s.card === "oy" && ep.vote && <QCard {...ep.vote} />}
       {s.card === "soru" && ep.question && <QCard {...ep.question} />}
-      {!first && <div style={{ position: "absolute", left: 0, top: 1240, width: 1080, height: 480, background: `linear-gradient(to bottom, rgba(14,20,40,0) 0px, ${NAVY} 60px, ${NAVY} 420px, rgba(14,20,40,0) 480px)` }} />}
+      {!first && !gaz && <div style={{ position: "absolute", left: 0, top: 1240, width: 1080, height: 480, background: `linear-gradient(to bottom, rgba(14,20,40,0) 0px, ${NAVY} 60px, ${NAVY} 420px, rgba(14,20,40,0) 480px)` }} />}
       {first && <AbsoluteFill style={{ fontWeight: 900 }}>
         <div style={{ position: "absolute", top: 300, width: "100%", textAlign: "center", transform: "translateY(-50%)", fontSize: ep.hook[0].length > 22 ? 60 : 74, color: "white", textShadow: "4px 5px 0 #000, -3px 0 0 #000, 3px 0 0 #000" }}>{ep.hook[0]}</div>
         <div style={{ position: "absolute", top: 400, width: "100%", textAlign: "center", transform: "translateY(-50%)", fontSize: ep.hook[1].length > 22 ? 58 : 70, color: YEL, textShadow: "4px 5px 0 #000, -3px 0 0 #000, 3px 0 0 #000" }}>{ep.hook[1]}</div>
       </AbsoluteFill>}
-      {s.sub && !first && <div style={{ position: "absolute", top: 1440, width: 1080, transform: "translateY(-50%)", textAlign: "center", fontWeight: 800, fontSize: gaz ? 60 : 52, lineHeight: gaz ? "76px" : "66px", opacity: subA, textShadow: shadow, scale: String(pop) }}>
+      {s.sub && !first && gaz && !s.card && <div style={{ position: "absolute", top: 1330, left: 90, width: 900, transform: "translateY(-50%)", textAlign: "center", opacity: subA, scale: String(pop) }}>
+        <span style={{ display: "inline", background: "rgba(8,12,28,0.55)", borderRadius: 18, padding: "6px 22px", boxDecorationBreak: "clone", WebkitBoxDecorationBreak: "clone",
+          fontWeight: 900, fontSize: 62, lineHeight: "92px", WebkitTextStroke: "9px #000", paintOrder: "stroke fill", textShadow: "0 6px 10px rgba(0,0,0,0.6)" } as React.CSSProperties}>
+          {s.sub.map(([t, y], i) => <span key={i} style={{ color: y ? YEL : "white", whiteSpace: "pre-wrap" }}>{String(t).split("|").map((c, j) => <React.Fragment key={j}>{j ? <br /> : null}{c}</React.Fragment>)}</span>)}
+        </span>
+      </div>}
+      {s.sub && !first && gaz && s.card && <div style={{ position: "absolute", top: 1560, width: 1080, transform: "translateY(-50%)", textAlign: "center", fontWeight: 900, fontSize: 60, color: "white", opacity: subA }}>
+        {s.sub.map(([t, y], i) => <span key={i} style={{ color: y ? YEL : "white" }}>{t}</span>)}
+      </div>}
+      {s.sub && !first && !gaz && <div style={{ position: "absolute", top: 1440, width: 1080, transform: "translateY(-50%)", textAlign: "center", fontWeight: 800, fontSize: gaz ? 60 : 52, lineHeight: gaz ? "76px" : "66px", opacity: subA, textShadow: shadow, scale: String(pop) }}>
         {s.sub.map(([t, y], i) => <span key={i} style={{ color: y ? YEL : "white", whiteSpace: "pre-wrap" }}>{String(t).split("|").map((c, j) => <React.Fragment key={j}>{j ? <br /> : null}{c}</React.Fragment>)}</span>)}
       </div>}
       <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 150, background: "rgb(11,15,30)" }} />

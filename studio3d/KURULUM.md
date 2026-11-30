@@ -112,4 +112,5 @@ Bölümü JSON olarak yaz (örnek: `studio3d/elif-3d/ornek_bolum.json`):
 - `python3 studio3d/elif-3d/tools/build_gaz.py plan.json /tmp/eNv /tmp/elifN.json /tmp/elifN.wav elif/assets/muzik.m4a` → zamanlı JSON (gaz:true → yavaş zoom, zıplayan büyük altyazı) + miks (müzik döngülü, anlatımda kısılır).
 - 5 sn'den uzun sahneleri ikiye böl (farklı kamera) — tempo için. Süre ≈ 45-60 sn.
 - Render aynı (`render-ep.mjs`, ~0,65 sn/kare → 57 sn ≈ 19 dk). Ses: `ffmpeg -y -i v.mp4 -i elifN.wav -map 0:v -map 1:a -af loudnorm=I=-14:TP=-1.5 -c:v libx264 -crf 21 -pix_fmt yuv420p -c:a aac -b:a 160k -shortest -movflags +faststart videos/…`
+- Altyazı (gaz:true): lacivert bant YOK; y≈1330, kalın siyah kontürlü yazı + yazı kadar yarı saydam kutu (Oktay: "bant görüntüyü kesiyor").
 - Düzeltildi: canvas yazı fontu ("bold 92px" sırası) — monitör/paspas yazıları artık büyük; kubbe ve dış "detay" kameraları biraz geri çekildi.
