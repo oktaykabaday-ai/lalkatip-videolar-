@@ -12,3 +12,4 @@
 | mesafe.mp3 | Mesafe | 3 Ara 2026 |
 | mecburdum.mp3 | Mecburdum | 3 Ara 2026 |
 | laf-i-guzaf.mp3 | Laf-ı Güzaf | 3 Ara 2026 |
+| bin-olume-seda.mp3 | Bin Ölüme Seda | Spotify'da YOK (sadece YouTube) — videolarda "Tamamı Spotify'da" yerine "Tamamı YouTube'da · Lâl Kâtip" yaz |
