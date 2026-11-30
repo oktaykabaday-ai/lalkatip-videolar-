@@ -57,6 +57,15 @@ const Inner: React.FC<{ ep: ElifEp }> = ({ ep }) => {
   ), [fx]);
   const cam = camera as THREE.PerspectiveCamera;
   const c = world.update(ep, f, cam, scene);
+  { // gaz: camera shake on scenes with fx "shake" / "glitch"
+    const sc = ep.scenes.find((x) => f >= x.a * 30 && f < x.b * 30);
+    const fxs = sc?.fx ?? "";
+    if (fxs.includes("shake") || fxs.includes("glitch")) {
+      const lt = (f - (sc as any).a * 30) / 30, k = (fxs.includes("shake") ? 0.035 : 0.012) * Math.max(0.35, 1 - lt / 1.2);
+      cam.position.x += k * Math.sin(f * 2.31) * Math.cos(f * 0.77); cam.position.y += k * Math.sin(f * 1.73 + 1.3);
+      cam.rotation.z += k * 0.6 * Math.sin(f * 1.19);
+    }
+  }
   noInkFallback(world.root);
   cam.getWorldDirection(fwd); fpt.set(...(c.focus ?? c.look));
   fx.lens.focus = Math.max(0.3, fpt.sub(cam.position).dot(fwd)); fx.lens.cInf = c.cInf;
@@ -87,12 +96,25 @@ export const ElifEpComp: React.FC = () => {
   const lt = (f - s.a * 30) / 30, first = s.a === 0;
   const flash = !first && lt < 0.12 ? 0.6 * (1 - lt / 0.12) : 0;
   const subA = Math.min(1, lt / 0.25);
+  const gaz = !!ep.gaz, fxs = s.fx ?? "";
+  const bigFlash = fxs.includes("flash") && lt < 0.35 ? 0.95 * (1 - lt / 0.35) : 0;
+  const dur = s.b - s.a, zoom = gaz && !s.card ? 1 + 0.07 * Math.min(1, lt / Math.max(dur, 0.1)) + (lt < 0.18 ? 0.05 * (1 - lt / 0.18) : 0) : 1;
+  const pop = gaz ? (lt < 0.22 ? 1.35 - 0.35 * (lt / 0.22) : 1) : 1;
+  const gl = fxs.includes("glitch") && (Math.floor(f / 2) % 5 < 2 || lt < 0.4);
+  const gseed = Math.sin(f * 12.9898) * 43758.5453, gr = gseed - Math.floor(gseed);
   return (
     <AbsoluteFill style={{ background: "#000", fontFamily: font }}>
+      <AbsoluteFill style={{ transform: `scale(${zoom})${gl ? ` translateX(${(gr - 0.5) * 24}px)` : ""}`, transformOrigin: "50% 40%" }}>
       <ThreeCanvas width={1080} height={1920} dpr={(getInputProps() as { dpr?: number }).dpr ?? 0.667} shadows
         gl={{ antialias: false, stencil: false, powerPreference: "high-performance" }} camera={{ fov: 40, near: 0.05, far: 120 }}>
         <Inner ep={ep} />
       </ThreeCanvas>
+      </AbsoluteFill>
+      {gl && <AbsoluteFill style={{ pointerEvents: "none" }}>
+        {[0, 1, 2].map((i) => { const r = (gr * (i + 3) * 7.13) % 1; return <div key={i} style={{ position: "absolute", left: 0, top: 160 + r * 1050, width: 1080, height: 18 + 50 * ((r * 3.7) % 1), background: i % 2 ? "rgba(255,40,80,0.28)" : "rgba(60,220,255,0.24)", mixBlendMode: "screen", transform: `translateX(${(r - 0.5) * 60}px)` }} />; })}
+        <AbsoluteFill style={{ background: "repeating-linear-gradient(to bottom, rgba(0,0,0,0.18) 0px, rgba(0,0,0,0.18) 2px, transparent 2px, transparent 6px)" }} />
+      </AbsoluteFill>}
+      {gaz && fxs.includes("red") && <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(200,20,40,0.45) 100%)", opacity: 0.6 + 0.4 * Math.sin(f / 4) }} />}
       {s.card === "oy" && ep.vote && <QCard {...ep.vote} />}
       {s.card === "soru" && ep.question && <QCard {...ep.question} />}
       {!first && <div style={{ position: "absolute", left: 0, top: 1240, width: 1080, height: 480, background: `linear-gradient(to bottom, rgba(14,20,40,0) 0px, ${NAVY} 60px, ${NAVY} 420px, rgba(14,20,40,0) 480px)` }} />}
@@ -100,7 +122,7 @@ export const ElifEpComp: React.FC = () => {
         <div style={{ position: "absolute", top: 300, width: "100%", textAlign: "center", transform: "translateY(-50%)", fontSize: ep.hook[0].length > 22 ? 60 : 74, color: "white", textShadow: "4px 5px 0 #000, -3px 0 0 #000, 3px 0 0 #000" }}>{ep.hook[0]}</div>
         <div style={{ position: "absolute", top: 400, width: "100%", textAlign: "center", transform: "translateY(-50%)", fontSize: ep.hook[1].length > 22 ? 58 : 70, color: YEL, textShadow: "4px 5px 0 #000, -3px 0 0 #000, 3px 0 0 #000" }}>{ep.hook[1]}</div>
       </AbsoluteFill>}
-      {s.sub && !first && <div style={{ position: "absolute", top: 1440, width: 1080, transform: "translateY(-50%)", textAlign: "center", fontWeight: 800, fontSize: 52, lineHeight: "66px", opacity: subA, textShadow: shadow }}>
+      {s.sub && !first && <div style={{ position: "absolute", top: 1440, width: 1080, transform: "translateY(-50%)", textAlign: "center", fontWeight: 800, fontSize: gaz ? 60 : 52, lineHeight: gaz ? "76px" : "66px", opacity: subA, textShadow: shadow, scale: String(pop) }}>
         {s.sub.map(([t, y], i) => <span key={i} style={{ color: y ? YEL : "white", whiteSpace: "pre-wrap" }}>{String(t).split("|").map((c, j) => <React.Fragment key={j}>{j ? <br /> : null}{c}</React.Fragment>)}</span>)}
       </div>}
       <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 150, background: "rgb(11,15,30)" }} />
@@ -108,6 +130,7 @@ export const ElifEpComp: React.FC = () => {
       <div style={{ position: "absolute", left: 36, top: 84, height: 40, borderRadius: 20, background: RED, color: "white", fontWeight: 800, fontSize: 22, padding: "0 22px", display: "flex", alignItems: "center" }}>{ep.label}</div>
       {s.clock && <div style={{ position: "absolute", right: 40, top: 36, fontSize: 34, fontWeight: 700, color: RED }}>{s.clock}</div>}
       {flash > 0 && <AbsoluteFill style={{ background: "white", opacity: flash }} />}
+      {bigFlash > 0 && <AbsoluteFill style={{ background: "white", opacity: bigFlash }} />}
     </AbsoluteFill>
   );
 };

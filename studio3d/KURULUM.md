@@ -102,3 +102,14 @@ Bölümü JSON olarak yaz (örnek: `studio3d/elif-3d/ornek_bolum.json`):
 4. Stüdyoda kontrol kareleri: `node scripts/render-ep.mjs /tmp/merak_ep.json /tmp/m_ <kareler>` → bak (nesne kadrajda mı, etiket başlığa biniyor mu, boş sahne var mı); düzelt.
 5. Video: `node scripts/render-ep.mjs /tmp/merak_ep.json /tmp/merak_v.mp4` (≈ 1,2 sn/kare → 50 sn video ≈ 30 dk)
 6. Ses bindir: `ffmpeg -y -i /tmp/merak_v.mp4 -i /tmp/merak.wav -map 0:v -map 1:a -c:v libx264 -crf 21 -maxrate 5M -bufsize 10M -pix_fmt yuv420p -af loudnorm=I=-14:TP=-1.0:LRA=11 -c:a aac -b:a 192k -shortest -movflags +faststart videos/YYYY-MM-DD-oglen-ad.mp4`
+
+### ★ Elif "GAZ" sürümü (30 Kas, Oktay: "sesli ve daha gazlı yap, 30 sn şart değil") — B7'den itibaren bu yöntem
+- Anlatım: Speko `audio.synthesize`, ses **Kaan – Deep, Warm Storyteller** (ElevenLabs voice `BoQveRHoFOxNaNj86bBs`, model `eleven_multilingual_v2`, speed 1.08,
+  `constraints.allowedProviders.tts=["elevenlabs"]`). Her sahne = 1 kısa, vurucu cümle → /tmp/eNv/s00.wav … (sonuç dosyasındaki blob .wav'ı kopyala).
+- Plan JSON (örnek: `studio3d/elif-3d/bolumler/b7_plan.json`): sahnelerde a/b YOK (anlatıma göre otomatik), ek alanlar:
+  `fx`: "flash" (beyaz patlama) · "shake" (kamera sarsıntısı) · "glitch" (RGB şerit + titreme) · "red" (nabız atan kırmızı vinyet) — boşlukla birleştirilebilir;
+  `sfx`: ["hit" (bas darbesi), "knock2" (+ "knock_at":[sn,sn]), "glitch" (vızıltı), "heart" (kalp atışı), "riser" (soru öncesi yükselen)]; her kesmede otomatik whoosh.
+- `python3 studio3d/elif-3d/tools/build_gaz.py plan.json /tmp/eNv /tmp/elifN.json /tmp/elifN.wav elif/assets/muzik.m4a` → zamanlı JSON (gaz:true → yavaş zoom, zıplayan büyük altyazı) + miks (müzik döngülü, anlatımda kısılır).
+- 5 sn'den uzun sahneleri ikiye böl (farklı kamera) — tempo için. Süre ≈ 45-60 sn.
+- Render aynı (`render-ep.mjs`, ~0,65 sn/kare → 57 sn ≈ 19 dk). Ses: `ffmpeg -y -i v.mp4 -i elifN.wav -map 0:v -map 1:a -af loudnorm=I=-14:TP=-1.5 -c:v libx264 -crf 21 -pix_fmt yuv420p -c:a aac -b:a 160k -shortest -movflags +faststart videos/…`
+- Düzeltildi: canvas yazı fontu ("bold 92px" sırası) — monitör/paspas yazıları artık büyük; kubbe ve dış "detay" kameraları biraz geri çekildi.

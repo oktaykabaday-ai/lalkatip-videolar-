@@ -9,8 +9,8 @@ import { NOINK } from "../bridge/ink";
 import { canvasTex, rnd, woodTex } from "../kumarbaz/props";
 
 export type V3 = [number, number, number];
-export type ElifScene = { a: number; b: number; set: string; cam?: string; elif?: "on" | "arka" | "yok"; expr?: string; state?: Record<string, any>; sub?: [string, number][]; clock?: string; card?: "oy" | "soru" };
-export type ElifEp = { series: "elif"; label: string; hook: [string, string]; dur: number; scenes: ElifScene[]; vote?: { q: string; a: string; b: string; win: "A" | "B" }; question?: { q: string; a: string; b: string } };
+export type ElifScene = { a: number; b: number; set: string; cam?: string; elif?: "on" | "arka" | "yok"; expr?: string; state?: Record<string, any>; sub?: [string, number][]; clock?: string; card?: "oy" | "soru"; fx?: string };
+export type ElifEp = { series: "elif"; label: string; hook: [string, string]; dur: number; scenes: ElifScene[]; vote?: { q: string; a: string; b: string; win: "A" | "B" }; question?: { q: string; a: string; b: string }; gaz?: boolean };
 
 export const SETX: Record<string, number> = { dis: 0, kubbe: 40, bodrum: 80, tunel: 120, kapi: 160 };
 const SU = 0.00216, K = 1.4;
@@ -74,7 +74,10 @@ const stoneTex = (rep: [number, number], seed = 1) => canvasTex(512, 512, (g) =>
   }
 }, rep);
 const textTex = (w: number, h: number, bg: string, fg: string, lines: string[], font: string, size: number, align: CanvasTextAlign = "center") => canvasTex(w, h, (g) => {
-  g.fillStyle = bg; g.fillRect(0, 0, w, h); g.fillStyle = fg; g.font = `${size}px ${font}`; g.textAlign = align; g.textBaseline = "middle";
+  const bold = /^bold\s+/.test(font), fam = font.replace(/^bold\s+/, ""), mk = (sz: number) => `${bold ? "bold " : ""}${sz}px ${fam}`;
+  g.fillStyle = bg; g.fillRect(0, 0, w, h); g.fillStyle = fg; g.textAlign = align; g.textBaseline = "middle";
+  g.font = mk(size); const widest = Math.max(...lines.map((l) => g.measureText(l).width), 1);
+  if (widest > w * 0.9) { size = Math.floor((size * w * 0.9) / widest); g.font = mk(size); }
   lines.forEach((l, i) => g.fillText(l, align === "center" ? w / 2 : 40, h / 2 + (i - (lines.length - 1) / 2) * size * 1.25));
 });
 const starMap = (seed: number) => canvasTex(512, 640, (g) => {
@@ -292,14 +295,14 @@ export const camFor = (set: string, c: string, t: number, st: Record<string, any
       genis: { pos: P(2.6, 1.9, 12), to: P(2.0, 1.8, 9.8), look: P(0, 2.4, 0), fov: 42, cInf: 0 },
       yakin: { pos: P(2.2, 1.6, 6.2), to: P(1.6, 1.55, 5.2), look: P(0, 1.4, 2.2), fov: 40, cInf: 4, focus: P(0, 1.4, 2.4) },
       elif: { pos: P(1.1, 1.45, 5.0), to: P(0.9, 1.42, 4.5), look: [E[0], 1.3, E[2]], fov: 38, cInf: 10, focus: [E[0], 1.4, E[2]] },
-      detay: { pos: P(0.25, 1.3, 4.0), to: P(0.15, 1.15, 3.6), look: P(0, 0.05, 2.85), fov: 38, cInf: 8, focus: P(0, 0.05, 2.85) },
+      detay: { pos: P(0.34, 1.74, 4.4), to: P(0.2, 1.54, 3.86), look: P(0, 0.05, 2.85), fov: 38, cInf: 8, focus: P(0, 0.05, 2.85) },
       ust: { pos: P(-3.5, 1.4, 6.5), to: P(-2.8, 1.5, 5.6), look: P(-1.45, 1.9, 1.9), fov: 36, cInf: 4, focus: P(-1.45, 1.9, 1.9) }, // the window
     },
     kubbe: {
       genis: { pos: P(2.2, 1.7, 3.2), to: P(1.8, 1.65, 2.7), look: P(-0.2, 1.8, -0.8), fov: 48, cInf: 0 },
       yakin: { pos: P(1.6, 1.55, 2.0), to: P(1.3, 1.5, 1.6), look: P(0.1, 2.0, -0.6), fov: 44, cInf: 6, focus: P(0.2, 2.0, -0.6) },
       elif: { pos: P(-0.4, 1.5, 2.4), to: P(-0.2, 1.48, 2.05), look: [E[0], 1.35, E[2]], fov: 38, cInf: 10, focus: [E[0], 1.4, E[2]] },
-      detay: { pos: P(-1.3, 1.22, 0.9), to: P(-1.42, 1.18, 0.68), look: P(-1.8, 1.15, 0.0), fov: 40, cInf: 8, focus: P(-1.8, 1.15, 0) }, // monitor
+      detay: { pos: P(-0.85, 1.28, 1.71), to: P(-1.08, 1.21, 1.29), look: P(-1.8, 1.15, 0.0), fov: 40, cInf: 8, focus: P(-1.8, 1.15, 0) }, // monitor
       ust: { pos: P(2.3, 2.4, 2.6), to: P(2.0, 2.2, 2.3), look: P(1.4, 0.0, 1.1), fov: 42, cInf: 4, focus: P(1.5, 0, 1.1) }, // trapdoor
       goz: { pos: P(0.25, 1.5, 0.75), to: P(0.22, 1.5, 0.6), look: P(0.2, 2.2, -0.2), fov: 34, cInf: 10, focus: P(0.2, 2.2, -0.2) }, // into the telescope
     },

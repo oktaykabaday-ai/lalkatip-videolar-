@@ -1,0 +1,17 @@
+{"series":"elif","label":"BÖLÜM 7 · UYARI","hook":["GEÇMİŞTEKİ KENDİNİ","UYARABİLİR Mİ?"],
+"vote":{"q":"ŞİMDİ NE YAPSIN?","a":"DİĞER ELİF'İ|UYAR","b":"SAKLAN|VE İZLE","win":"A"},
+"question":{"q":"SEN OLSAN?","a":"KENDİNİ|GÖSTER","b":"MESAJA|CEVAP YAZ"},
+"scenes":[
+{"set":"dis","cam":"genis","elif":"yok","clock":"02:40","state":{"isik":0},"sfx":["hit"]},
+{"set":"kapi","cam":"genis","elif":"arka","clock":"02:40","state":{"kod":"1580","ok":true,"acik":1},"fx":"flash","sfx":["hit"],"sub":[["Kapı ",0],["İÇERİYE",1],[" açıldı…",0]]},
+{"set":"dis","cam":"genis","elif":"arka","clock":"02:40","state":{"isik":0,"elif_z":[4,2]},"fx":"red","sfx":["heart"],"sub":[["Dışarıdaki… ",0],["ELİF'İN KENDİSİ",1]]},
+{"set":"kubbe","card":"oy","clock":"02:40","sub":[["Seçim: ",0],["UYAR!",1]]},
+{"set":"kubbe","cam":"elif","elif":"on","expr":"stern","clock":"02:41","state":{"isik":0},"fx":"shake","sub":[["Pencereye ",0],["KOŞTU!",1]]},
+{"set":"dis","cam":"ust","elif":"yok","clock":"02:42","state":{"isik":0},"fx":"shake","sfx":["knock2"],"knock_at":[1.05,1.85],"sub":[["TAK… ",1],["TAK…",1]]},
+{"set":"dis","cam":"yakin","elif":"arka","clock":"02:42","state":{"isik":0,"elif_z":[1.6,1.0]},"sub":[["Hiçbir şey ",0],["DUYMADI.",1]]},
+{"set":"kubbe","cam":"elif","elif":"on","expr":"shock","clock":"02:43","fx":"glitch","sfx":["glitch","hit"],"sub":[["Arkasında bir ",0],["VIZILTI…",1]]},
+{"set":"kubbe","cam":"detay","elif":"yok","clock":"02:43","fx":"glitch","sfx":["glitch"],"sub":[["Ekran ",0],["KENDİLİĞİNDEN",1],[" yandı.",0]]},
+{"set":"kubbe","cam":"detay","elif":"yok","clock":"02:43","state":{"ekran":"ONU UYARMA.|BEN DE DENEDİM."},"fx":"flash glitch","sfx":["hit","glitch"],"sub":[["“Onu uyarma.|",0],["Ben de denedim.”",1]]},
+{"set":"kubbe","cam":"elif","elif":"on","expr":"nervous","clock":"02:43","fx":"red","sfx":["heart"],"sub":[["Bunu ",0],["KİM",1],[" yazdı?",0]]},
+{"set":"dis","cam":"yakin","elif":"arka","clock":"02:44","state":{"isik":0,"elif_z":[0.7,0]},"fx":"red","sfx":["heart","riser"],"sub":[["02.44 · Anahtar ",0],["ONUN ELİNDE",1]]},
+{"set":"kubbe","card":"soru","clock":"02:44","sfx":["hit"]}]}
