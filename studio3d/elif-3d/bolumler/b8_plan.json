@@ -1,0 +1,17 @@
+{"series":"elif","label":"BÖLÜM 8 · CEVAP","hook":["EKRANA CEVAP YAZDI…","GELEN YANIT ŞOK!"],
+"vote":{"q":"SEN OLSAN?","a":"KENDİNİ|GÖSTER","b":"MESAJA|CEVAP YAZ","win":"B"},
+"question":{"q":"ŞİMDİ NE YAPSIN?","a":"TÜNELDE|SAKLAN","b":"KUBBEYE|GERİ ÇIK"},
+"scenes":[
+{"set":"kubbe","cam":"detay","elif":"yok","clock":"02:44","state":{"ekran":"ONU UYARMA.|BEN DE DENEDİM."},"fx":"glitch","sfx":["hit","glitch"]},
+{"set":"dis","cam":"yakin","elif":"arka","clock":"02:44","state":{"isik":0,"elif_z":[0.7,0]},"fx":"red","sfx":["heart"],"sub":[["Anahtar ",0],["ONUN ELİNDE",1]]},
+{"set":"kubbe","card":"oy","clock":"02:44","sub":[["Seçim: ",0],["CEVAP YAZ!",1]]},
+{"set":"kubbe","cam":"elif","elif":"on","expr":"stern","clock":"02:45","state":{"isik":0},"sub":[["02.45 · Klavyeye ",0],["EĞİLDİ",1]]},
+{"set":"kubbe","cam":"detay","elif":"yok","clock":"02:45","state":{"ekran":"SEN|KİMSİN?"},"fx":"shake","sfx":["hit"],"sub":[["“Sen ",0],["KİMSİN?”",1]]},
+{"set":"kubbe","cam":"detay","elif":"yok","clock":"02:46","state":{"ekran":"ÇENTİKLERİ|SAY."},"fx":"flash glitch","sfx":["hit","glitch"],"sub":[["“Çentikleri ",0],["SAY.”",1]]},
+{"set":"dis","cam":"detay","elif":"yok","clock":"02:46","state":{"isik":0},"fx":"red","sfx":["heart"],"sub":[["Diğer Elif ",0],["İÇERİDE",1]]},
+{"set":"kapi","cam":"genis","elif":"arka","clock":"02:47","state":{"kod":"1580","ok":true,"acik":1},"fx":"shake","sub":[["Tünele ",0],["GERİ KAÇTI",1]]},
+{"set":"tunel","cam":"detay","elif":"yok","clock":"02:47","state":{"centik":9},"sub":[["Duvarda ",0],["DOKUZ",1],[" çentik",0]]},
+{"set":"tunel","cam":"elif","elif":"on","expr":"nervous","clock":"02:47","state":{"centik":9},"fx":"red","sfx":["heart"],"sub":[["Her biri… ",0],["BİR TUR",1]]},
+{"set":"tunel","cam":"detay","elif":"yok","clock":"02:48","state":{"centik":[9,10]},"fx":"flash shake","sfx":["hit","glitch"],"sub":[["ONUNCUSU",1],[" kendiliğinden belirdi!",0]]},
+{"set":"tunel","cam":"elif","elif":"on","expr":"shock","clock":"02:48","state":{"centik":10},"fx":"red","sfx":["heart","riser"],"sub":[["Bunu ",0],["KİM",1],[" çiziyor?",0]]},
+{"set":"kubbe","card":"soru","clock":"02:48","sfx":["hit"]}]}
