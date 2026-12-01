@@ -54,7 +54,7 @@ def main():
         sh.update({"a": 0 if i == 0 else round(s0 * FPS), "b": round(total * FPS) if i == len(S) - 1 else round((s0 + d) * FPS), "caps": caps})
         out.append(sh)
     hook_end = round(min(LEAD + len(voices[0]) / SR, 2.6) * FPS)
-    ep = {"series": "merak", "etiket": sc.get("etiket", "BUNU BİLİYOR MUYDUN?"), "sarki": SARKI.get(sc["sarki"], sc["sarki"]), "kaynak": sc.get("kaynak", ""),
+    ep = {"series": "merak", "etiket": sc.get("etiket", "BUNU BİLİYOR MUYDUN?"), "sarki": SARKI.get(sc["sarki"], sc["sarki"]) if sc.get("sarki") else "", "kaynak": sc.get("kaynak", ""),
           "hook": sc["hook"], "hookEnd": hook_end, "total": round(total * FPS), "ortam": sc.get("ortam", "studyo"), "final": sc["final"], "sahneler": out}
     json.dump(ep, open(a.json, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("sahne", len(out), "toplam", round(total, 2), "sn, tempo", round(tempo, 3))
@@ -67,7 +67,8 @@ def main():
     N = int(total * SR) + SR
     vo = np.zeros(N, np.float32)
     for v, s0 in zip(voices, starts): s = int(s0 * SR); vo[s:s + len(v)] += v
-    song = load_wav(os.path.join(a.songs, sc["sarki"] + ".mp3"))
+    # sarki = Lâl Kâtip şarkısı (songs/); yoksa "muzik" = kodla üretilmiş fon sesi (wav yolu), ekranda müzik satırı çıkmaz
+    song = load_wav(os.path.join(a.songs, sc["sarki"] + ".mp3")) if sc.get("sarki") else load_wav(sc["muzik"])
     st = best_start(song, total); mu = song[st:st + N]
     if len(mu) < N: mu = np.concatenate([mu, np.zeros(N - len(mu), np.float32)])
     env = np.convolve(np.abs(vo), np.ones(int(0.25 * SR)) / int(0.25 * SR), mode="same")

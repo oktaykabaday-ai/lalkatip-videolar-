@@ -13,7 +13,7 @@ export type V3 = [number, number, number];
 export type Obj = { n: string; x?: number; y?: number; z?: number; s?: number; rot?: number; renk?: string; yazi?: string; h?: number; belir?: number; yuru?: [number, number]; lat?: number; lon?: number; v?: number };
 export type Kam = { tip?: string; hedef?: V3; r?: number; h?: number; aci?: [number, number]; fov?: number; blur?: number };
 export type MScene = { a: number; b: number; ortam?: string; kamera?: Kam; nesneler?: Obj[]; caps?: { a: number; b: number; text: string }[]; sayac?: { deger: string; birim?: string }; kutu?: string; cumle?: string };
-export type MerakEp = { series: "merak"; etiket: string; sarki: string; kaynak?: string; hook: [string, string]; hookEnd: number; total: number; ortam?: string; sahneler: MScene[]; final: { soru: string } };
+export type MerakEp = { series: "merak"; etiket: string; sarki: string; kaynak?: string; hook: [string, string]; hookEnd: number; total: number; ortam?: string; sahneler: MScene[]; final: { soru: string; alt?: string; buton?: string } };
 
 const lam = (o: THREE.MeshLambertMaterialParameters) => new THREE.MeshLambertMaterial(o);
 const smooth = (x: number) => { const t = Math.max(0, Math.min(1, x)); return t * t * t * (t * (t * 6 - 15) + 10); };

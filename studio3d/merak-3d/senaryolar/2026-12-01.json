@@ -1,0 +1,277 @@
+{
+ "etiket": "ERZURUM",
+ "sarki": "",
+ "muzik": "/tmp/mk_fon.wav",
+ "kaynak": "Kaynak: D. Akan Budak, Erzurum Ağzı (Turkish Studies, 2012); DHA; Küre Ans.",
+ "ortam": "buz",
+ "hook": [
+  "GARAGURA?",
+  "ERZURUMLU BİLİR!"
+ ],
+ "final": {
+  "soru": "SEN DE ERZURUMLU MUSUN?",
+  "alt": "YORUMA YAZ, ERZURUMLU ARKADAŞINI ETİKETLE 👇",
+  "buton": "MERAK KÂTİBİ'NE ABONE OL"
+ },
+ "sahneler": [
+  {
+   "cumle": "Garagura bastı desen, anlayan biri varsa... o kesin Erzurumludur!",
+   "ortam": "gece",
+   "kamera": {
+    "tip": "push",
+    "hedef": [
+     0,
+     1.2,
+     0
+    ],
+    "r": 6,
+    "h": 2,
+    "aci": [
+     -10,
+     8
+    ]
+   },
+   "nesneler": [
+    {
+     "n": "ev",
+     "x": -1.8,
+     "z": -1.5,
+     "s": 1.2
+    },
+    {
+     "n": "ay",
+     "x": 1.8,
+     "y": 3.2,
+     "z": -3,
+     "s": 0.8
+    },
+    {
+     "n": "img:yatak.png",
+     "x": 0.6,
+     "z": 0.8,
+     "h": 1.4
+    }
+   ]
+  },
+  {
+   "cumle": "Garagura basmak, Erzurum ağzında kâbus görmek demek.",
+   "ortam": "gece",
+   "kamera": {
+    "tip": "orbit",
+    "hedef": [
+     0,
+     1,
+     0
+    ],
+    "r": 5,
+    "h": 1.8,
+    "aci": [
+     -15,
+     15
+    ]
+   },
+   "nesneler": [
+    {
+     "n": "img:yatak.png",
+     "z": 0.5,
+     "h": 1.6
+    },
+    {
+     "n": "ay",
+     "x": -1.6,
+     "y": 2.8,
+     "z": -2,
+     "s": 0.7
+    }
+   ],
+   "sayac": {
+    "deger": "GARAGURA",
+    "birim": "= KÂBUS"
+   }
+  },
+  {
+   "cumle": "Erzurum'un sözü: Çağrılan yere erinme, çağrılmayan yere görünme. Erinmek, üşenmek demek.",
+   "ortam": "buz",
+   "kamera": {
+    "tip": "dolly",
+    "hedef": [
+     0,
+     1.2,
+     0
+    ],
+    "r": 5.5,
+    "h": 1.8,
+    "aci": [
+     12,
+     -8
+    ]
+   },
+   "nesneler": [
+    {
+     "n": "ev",
+     "s": 1.3,
+     "z": -1
+    },
+    {
+     "n": "img:kapi.png",
+     "x": 1.6,
+     "z": 0.6,
+     "h": 2
+    },
+    {
+     "n": "insan",
+     "x": -1.4,
+     "z": 0.8,
+     "v": 2,
+     "yuru": [
+      0.4,
+      0.8
+     ]
+    }
+   ],
+   "sayac": {
+    "deger": "ERİNME",
+    "birim": "= ÜŞENME"
+   }
+  },
+  {
+   "cumle": "Yeni doğum yapan anneye gavut yapılır: kavrulmuş buğday, yağ ve şeker.",
+   "ortam": "studyo",
+   "kamera": {
+    "tip": "orbit",
+    "hedef": [
+     0,
+     0.9,
+     0
+    ],
+    "r": 4.5,
+    "h": 1.8,
+    "aci": [
+     -12,
+     12
+    ]
+   },
+   "nesneler": [
+    {
+     "n": "img:gavut.png",
+     "h": 1.5
+    },
+    {
+     "n": "img:cay.png",
+     "x": 1.7,
+     "z": -0.6,
+     "h": 1.2,
+     "belir": 0.4
+    }
+   ],
+   "sayac": {
+    "deger": "GAVUT",
+    "birim": "LOHUSA ANNEYE"
+   }
+  },
+  {
+   "cumle": "Oltu taşı ocaktan yumuşak çıkar, havayla temas edince sertleşir. Adı: siyah kehribar.",
+   "ortam": "buz",
+   "kamera": {
+    "tip": "push",
+    "hedef": [
+     0,
+     1.2,
+     0
+    ],
+    "r": 6,
+    "h": 2,
+    "aci": [
+     8,
+     -6
+    ]
+   },
+   "nesneler": [
+    {
+     "n": "dag",
+     "x": -2,
+     "z": -3,
+     "s": 1.4
+    },
+    {
+     "n": "img:tespih.png",
+     "z": 0.6,
+     "h": 2,
+     "belir": 0.2
+    }
+   ],
+   "sayac": {
+    "deger": "OLTU TAŞI",
+    "birim": "SİYAH KEHRİBAR"
+   }
+  },
+  {
+   "cumle": "Kıtlama şekeri ısırılarak, yani kıtlanarak yenir. Ağızda tutulur, çay üstüne içilir.",
+   "ortam": "studyo",
+   "kamera": {
+    "tip": "orbit",
+    "hedef": [
+     0,
+     0.9,
+     0
+    ],
+    "r": 5.5,
+    "h": 1.8,
+    "aci": [
+     -10,
+     10
+    ]
+   },
+   "nesneler": [
+    {
+     "n": "img:cay.png",
+     "x": 0.6,
+     "h": 1.6
+    },
+    {
+     "n": "img:seker.png",
+     "x": -0.9,
+     "z": 0.3,
+     "h": 0.8,
+     "belir": 0.3
+    }
+   ],
+   "sayac": {
+    "deger": "KITLAMA",
+    "birim": "ÇAY ÜSTÜNE"
+   }
+  },
+  {
+   "cumle": "Sen de Erzurumluysan yorumlara yaz, Erzurumlu arkadaşını etiketle! Merak Kâtibi'ne abone ol.",
+   "ortam": "gece",
+   "kamera": {
+    "tip": "push",
+    "hedef": [
+     0,
+     0.8,
+     0
+    ],
+    "r": 5.5,
+    "h": 1.6,
+    "aci": [
+     0,
+     8
+    ]
+   },
+   "nesneler": [
+    {
+     "n": "img:tespih.png",
+     "x": -1.1,
+     "z": 0,
+     "h": 1.5
+    },
+    {
+     "n": "img:cay.png",
+     "x": 1.1,
+     "z": 0,
+     "h": 1.3
+    }
+   ]
+  }
+ ]
+}

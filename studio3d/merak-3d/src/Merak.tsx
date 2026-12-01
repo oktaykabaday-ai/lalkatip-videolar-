@@ -100,12 +100,12 @@ const Overlay: React.FC<{ ep: MerakEp; f: number }> = ({ ep, f }) => {
   return (
     <AbsoluteFill style={{ fontFamily: "Inter, 'DejaVu Sans', sans-serif" }}>
       {hook > 0 && <AbsoluteFill style={{ background: "#000", opacity: 0.55 * hook }} />}
-      <div style={{ position: "absolute", left: 40, top: 62, fontSize: 28, fontWeight: 800, color: "rgb(220,210,190)", ...ink(4) }}><span style={{ color: GOLD }}>♪ </span>Müzik: Lâl Kâtip – {ep.sarki}</div>
+      {ep.sarki && <div style={{ position: "absolute", left: 40, top: 62, fontSize: 28, fontWeight: 800, color: "rgb(220,210,190)", ...ink(4) }}><span style={{ color: GOLD }}>♪ </span>Müzik: Lâl Kâtip – {ep.sarki}</div>}
       <Center y={150}><span style={{ background: RED, color: WHITE, fontWeight: 900, fontSize: 36, padding: "8px 24px", borderRadius: 12 }}>{ep.etiket}</span></Center>
-      <Center y={215}><span style={{ fontWeight: 900, fontSize: 32, color: WHITE, letterSpacing: 4, ...ink(6) }}>LÂL KÂTİP</span></Center>
+      <Center y={215}><span style={{ fontWeight: 900, fontSize: 32, color: WHITE, letterSpacing: 4, ...ink(6) }}>MERAK KÂTİBİ</span></Center>
       {hook > 0 && <>
-        <Center y={760} style={{ opacity: hook }}><span style={{ fontWeight: 900, fontSize: ep.hook[0].length > 18 ? 74 : 96, color: WHITE, lineHeight: 1.05, ...ink(12) }}>{ep.hook[0]}</span></Center>
-        <Center y={900} style={{ opacity: hook }}><span style={{ fontWeight: 900, fontSize: ep.hook[1].length > 18 ? 70 : 90, color: GOLD, lineHeight: 1.05, ...ink(12) }}>{ep.hook[1]}</span></Center>
+        <Center y={760} style={{ opacity: hook }}><span style={{ fontWeight: 900, fontSize: ep.hook[0].length > 14 ? 74 : 96, color: WHITE, lineHeight: 1.05, ...ink(12) }}>{ep.hook[0]}</span></Center>
+        <Center y={900} style={{ opacity: hook }}><span style={{ fontWeight: 900, fontSize: ep.hook[1].length > 14 ? 70 : 90, color: GOLD, lineHeight: 1.05, ...ink(12) }}>{ep.hook[1]}</span></Center>
       </>}
       {s.sayac && f >= ep.hookEnd && <Center y={470}><div style={{ fontWeight: 900, fontSize: 150, color: GOLD, lineHeight: 1, ...ink(14) }}>{shown}</div>{s.sayac.birim && <div style={{ fontWeight: 900, fontSize: 56, color: WHITE, ...ink(10) }}>{s.sayac.birim}</div>}</Center>}
       {s.kutu && f >= ep.hookEnd && fin === 0 && <Center y={1150}><span style={{ display: "inline-block", background: "rgba(8,8,14,0.82)", border: `4px solid ${GOLD}`, borderRadius: 22, padding: "16px 28px", fontWeight: 800, fontSize: 40, color: WHITE }}>{s.kutu}</span></Center>}
@@ -114,8 +114,8 @@ const Overlay: React.FC<{ ep: MerakEp; f: number }> = ({ ep, f }) => {
       {fin > 0 && <AbsoluteFill style={{ opacity: fin }}>
         <AbsoluteFill style={{ background: "rgba(0,0,0,0.5)" }} />
         <Center y={560}><span style={{ fontWeight: 900, fontSize: ep.final.soru.length > 20 ? 76 : 96, color: GOLD, lineHeight: 1.1, ...ink(12) }}>{ep.final.soru}</span></Center>
-        <Center y={800}><span style={{ fontWeight: 900, fontSize: 54, color: WHITE, ...ink(8) }}>YORUMLARA YAZ ↓</span></Center>
-        <Center y={1080}><span style={{ display: "inline-block", background: "rgb(210,20,30)", color: WHITE, fontWeight: 900, fontSize: 46, padding: "24px 40px", borderRadius: 60, transform: `scale(${1 + 0.06 * Math.sin(f / 4)})` }}>BEĞENİN VE ABONE OLMAYI UNUTMAYIN</span></Center>
+        <Center y={800}><span style={{ fontWeight: 900, fontSize: (ep.final.alt ?? "").length > 24 ? 46 : 54, color: WHITE, lineHeight: 1.15, ...ink(8) }}>{ep.final.alt ?? "YORUMLARA YAZ ↓"}</span></Center>
+        <Center y={1080}><span style={{ display: "inline-block", background: "rgb(210,20,30)", color: WHITE, fontWeight: 900, fontSize: 46, padding: "24px 40px", borderRadius: 60, transform: `scale(${1 + 0.06 * Math.sin(f / 4)})` }}>{ep.final.buton ?? "MERAK KÂTİBİ'NE ABONE OL"}</span></Center>
       </AbsoluteFill>}
     </AbsoluteFill>
   );
