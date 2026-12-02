@@ -1,0 +1,16 @@
+{"series":"elif","label":"BÖLÜM 9 · İMZA","hook":["MESAJLARI KİM YAZIYOR?","EKRANDA BİR İMZA VAR!"],
+"vote":{"q":"ŞİMDİ NE YAPSIN?","a":"TÜNELDE|SAKLAN","b":"KUBBEYE|GERİ ÇIK","win":"B"},
+"question":{"q":"SEN OLSAN?","a":"ARKANA|BAK","b":"EKRANA|SORU SOR"},
+"scenes":[
+{"set":"tunel","cam":"detay","elif":"yok","clock":"02:48","state":{"centik":10},"fx":"flash glitch","sfx":["hit","glitch"]},
+{"set":"tunel","cam":"elif","elif":"on","expr":"nervous","clock":"02:48","state":{"centik":10},"fx":"red","sfx":["heart"],"sub":[["Tek başına… ",0],["SANIYORDU",1]]},
+{"set":"kubbe","card":"oy","clock":"02:48","sub":[["Seçim: ",0],["KUBBEYE ÇIK!",1]]},
+{"set":"kapi","cam":"genis","elif":"arka","clock":"02:49","state":{"kod":"1580","ok":true,"acik":1},"fx":"shake","sub":[["02.49 · ",0],["SESSİZCE",1]]},
+{"set":"kubbe","cam":"genis","elif":"arka","clock":"02:50","state":{"isik":0},"fx":"red","sfx":["heart"],"sub":[["Diğer Elif ",0],["SIRTI DÖNÜK",1]]},
+{"set":"kubbe","cam":"elif","elif":"on","expr":"nervous","clock":"02:51","state":{"isik":0},"sub":[["Parmak uçlarında… ",0],["MONİTÖRE",1]]},
+{"set":"kubbe","cam":"detay","elif":"yok","clock":"02:51","state":{"ekran":"ÇENTİKLERİ|SAY."},"fx":"glitch","sfx":["glitch"],"sub":[["Altında bir ",0],["İMZA",1]]},
+{"set":"kubbe","cam":"detay","elif":"yok","clock":"02:51","state":{"ekran":"GÖNDEREN:|ELİF · TUR 9"},"fx":"flash shake","sfx":["hit","glitch"],"sub":[["GÖNDEREN: ",0],["ELİF",1]]},
+{"set":"kubbe","cam":"elif","elif":"on","expr":"shock","clock":"02:51","state":{"isik":0},"fx":"red","sfx":["heart"],"sub":[["Önceki ",0],["TURDAKİ ELİF",1]]},
+{"set":"kubbe","cam":"ust","elif":"yok","clock":"02:52","state":{"isik":0},"fx":"red","sub":[["Şimdi ",0],["NEREDE?",1]]},
+{"set":"kubbe","cam":"detay","elif":"yok","clock":"02:52","state":{"ekran":"ARKANA|BAKMA."},"fx":"flash glitch","sfx":["hit","glitch","riser"],"sub":[["“Arkana ",0],["BAKMA.”",1]]},
+{"set":"kubbe","card":"soru","clock":"02:52","sfx":["hit"]}]}
