@@ -1,0 +1,461 @@
+{
+ "etiket": "BUNU ONA GÖNDER",
+ "sarki": "bir-insan",
+ "kaynak": "Kaynak: Gottman Institute; Gable vd. (2006), J Pers Soc Psychol",
+ "ortam": "gece",
+ "hook": [
+  "SENİ GERÇEKTEN SEVEN",
+  "BU 4 ŞEYİ YAPAR"
+ ],
+ "final": {
+  "soru": "BUNU HAK EDEN BİRİNE GÖNDER",
+  "alt": "GÖNDER, ETİKETLE 👇",
+  "buton": "MERAK KÂTİBİ'NE ABONE OL"
+ },
+ "sahneler": [
+  {
+   "cumle": "Seni gerçekten seven biri, bu dört küçük şeyi mutlaka yapar.",
+   "ortam": "gece",
+   "kamera": {
+    "tip": "push",
+    "hedef": [
+     0,
+     1.1,
+     0
+    ],
+    "r": 6,
+    "h": 1.8,
+    "aci": [
+     -10,
+     8
+    ]
+   },
+   "nesneler": [
+    {
+     "n": "insan",
+     "x": -0.9,
+     "z": 0,
+     "v": 1
+    },
+    {
+     "n": "insan",
+     "x": 0.9,
+     "z": 0,
+     "v": 4
+    },
+    {
+     "n": "img:kalp.png",
+     "y": 2.3,
+     "h": 1.0,
+     "belir": 0.4
+    }
+   ]
+  },
+  {
+   "cumle": "Bir: Sen \"şuna baksana\" dediğinde, telefonu bırakıp sana döner.",
+   "ortam": "studyo",
+   "kamera": {
+    "tip": "orbit",
+    "hedef": [
+     0,
+     1.0,
+     0
+    ],
+    "r": 5.5,
+    "h": 1.8,
+    "aci": [
+     -12,
+     12
+    ]
+   },
+   "nesneler": [
+    {
+     "n": "insan",
+     "x": -1.0,
+     "z": 0,
+     "v": 2
+    },
+    {
+     "n": "img:telefon.png",
+     "x": 0.2,
+     "z": 0.6,
+     "h": 0.9
+    },
+    {
+     "n": "img:kus.png",
+     "x": 1.3,
+     "y": 1.8,
+     "z": -0.5,
+     "h": 0.9,
+     "belir": 0.3
+    }
+   ],
+   "sayac": {
+    "deger": "1",
+    "birim": "SANA DÖNER"
+   }
+  },
+  {
+   "cumle": "Gottman'ın takibinde, altı yıl sonra hâlâ evli çiftler bu küçük çağrılara yüzde seksen altı karşılık vermiş.",
+   "ortam": "studyo",
+   "kamera": {
+    "tip": "dolly",
+    "hedef": [
+     0,
+     0.9,
+     0
+    ],
+    "r": 8,
+    "h": 1.5,
+    "aci": [
+     10,
+     -8
+    ]
+   },
+   "nesneler": [
+    {
+     "n": "cubuk",
+     "x": -0.8,
+     "h": 2.0,
+     "renk": "#3cb46e",
+     "yazi": "EVLİ KALAN"
+    },
+    {
+     "n": "img:kalp.png",
+     "x": 1.0,
+     "y": 0.6,
+     "h": 1.0,
+     "belir": 0.3
+    }
+   ],
+   "sayac": {
+    "deger": "%86",
+    "birim": "KARŞILIK VERMİŞ"
+   }
+  },
+  {
+   "cumle": "Boşananlar sadece yüzde otuz üç.",
+   "ortam": "studyo",
+   "kamera": {
+    "tip": "push",
+    "hedef": [
+     0,
+     0.9,
+     0
+    ],
+    "r": 8,
+    "h": 1.5,
+    "aci": [
+     -6,
+     6
+    ]
+   },
+   "nesneler": [
+    {
+     "n": "cubuk",
+     "x": -0.8,
+     "h": 2.0,
+     "renk": "#3cb46e",
+     "yazi": "EVLİ"
+    },
+    {
+     "n": "cubuk",
+     "x": 0.8,
+     "h": 0.8,
+     "renk": "#d23c3c",
+     "yazi": "BOŞANAN"
+    }
+   ],
+   "sayac": {
+    "deger": "%33",
+    "birim": "BOŞANANLAR"
+   }
+  },
+  {
+   "cumle": "İki: İyi haberini verdiğinde, sevinci seninkinden büyük olur.",
+   "ortam": "gece",
+   "kamera": {
+    "tip": "orbit",
+    "hedef": [
+     0,
+     1.0,
+     0
+    ],
+    "r": 5.5,
+    "h": 1.8,
+    "aci": [
+     -12,
+     12
+    ]
+   },
+   "nesneler": [
+    {
+     "n": "insan",
+     "x": -0.8,
+     "z": 0,
+     "v": 3
+    },
+    {
+     "n": "insan",
+     "x": 0.8,
+     "z": 0,
+     "v": 5
+    },
+    {
+     "n": "img:kutlama.png",
+     "x": 0,
+     "y": 1.5,
+     "z": -1.2,
+     "h": 1.0,
+     "belir": 0.3
+    }
+   ],
+   "sayac": {
+    "deger": "2",
+    "birim": "SENİNLE SEVİNİR"
+   }
+  },
+  {
+   "cumle": "Araştırmaya göre iyi habere verilen tepki, ilişki için kötü gündeki destekten bile belirleyici.",
+   "ortam": "studyo",
+   "kamera": {
+    "tip": "push",
+    "hedef": [
+     0,
+     1.0,
+     0
+    ],
+    "r": 5,
+    "h": 1.7,
+    "aci": [
+     8,
+     -6
+    ]
+   },
+   "nesneler": [
+    {
+     "n": "img:balon.png",
+     "x": -0.6,
+     "y": 0.9,
+     "h": 1.3
+    },
+    {
+     "n": "img:kalp.png",
+     "x": 1.0,
+     "z": 0.3,
+     "h": 1.0,
+     "belir": 0.35
+    }
+   ],
+   "kutu": "İYİ GÜNDE TEPKİ = İLİŞKİNİN AYNASI"
+  },
+  {
+   "cumle": "Üç: Tartışırken bile göz devirmez, alay etmez.",
+   "ortam": "gece",
+   "kamera": {
+    "tip": "orbit",
+    "hedef": [
+     0,
+     1.0,
+     0
+    ],
+    "r": 5,
+    "h": 1.7,
+    "aci": [
+     -12,
+     12
+    ]
+   },
+   "nesneler": [
+    {
+     "n": "img:gozdevir.png",
+     "y": 0.4,
+     "h": 1.8
+    }
+   ],
+   "sayac": {
+    "deger": "3",
+    "birim": "GÖZ DEVİRMEZ"
+   }
+  },
+  {
+   "cumle": "Gottman'a göre küçümseme, boşanmanın bir numaralı habercisi.",
+   "ortam": "gece",
+   "kamera": {
+    "tip": "dolly",
+    "hedef": [
+     0,
+     1.2,
+     0
+    ],
+    "r": 6,
+    "h": 1.9,
+    "aci": [
+     -10,
+     8
+    ]
+   },
+   "nesneler": [
+    {
+     "n": "insan",
+     "x": -1.0,
+     "z": 0,
+     "v": 7
+    },
+    {
+     "n": "img:gozdevir.png",
+     "x": 0.9,
+     "y": 0.3,
+     "z": 0.3,
+     "h": 1.4,
+     "belir": 0.2
+    }
+   ],
+   "kutu": "KÜÇÜMSEME = EN BÜYÜK TEHLİKE",
+   "sayac": {
+    "deger": "#1",
+    "birim": "BOŞANMA HABERCİSİ"
+   }
+  },
+  {
+   "cumle": "Dört: Kavgada tek bir kırıcı söze karşı, en az beş güzel şey söyler.",
+   "ortam": "studyo",
+   "kamera": {
+    "tip": "orbit",
+    "hedef": [
+     0,
+     1.0,
+     0
+    ],
+    "r": 5.5,
+    "h": 1.8,
+    "aci": [
+     -12,
+     12
+    ]
+   },
+   "nesneler": [
+    {
+     "n": "insan",
+     "x": -0.9,
+     "z": 0,
+     "v": 6
+    },
+    {
+     "n": "img:balon.png",
+     "x": 0.8,
+     "y": 1.4,
+     "h": 1.1,
+     "belir": 0.3
+    }
+   ],
+   "sayac": {
+    "deger": "4",
+    "birim": "5 GÜZEL SÖZ"
+   }
+  },
+  {
+   "cumle": "Mutlu çiftlerin sihirli oranı: beşe bir.",
+   "ortam": "studyo",
+   "kamera": {
+    "tip": "push",
+    "hedef": [
+     0,
+     0.6,
+     0
+    ],
+    "r": 8.5,
+    "h": 1.4,
+    "aci": [
+     -4,
+     4
+    ]
+   },
+   "nesneler": [
+    {
+     "n": "img:kalp.png",
+     "x": -2.0,
+     "y": 0.2,
+     "h": 0.75,
+     "belir": 0.0
+    },
+    {
+     "n": "img:kalp.png",
+     "x": -1.25,
+     "y": 0.2,
+     "h": 0.75,
+     "belir": 0.1
+    },
+    {
+     "n": "img:kalp.png",
+     "x": -0.5,
+     "y": 0.2,
+     "h": 0.75,
+     "belir": 0.2
+    },
+    {
+     "n": "img:kalp.png",
+     "x": 0.25,
+     "y": 0.2,
+     "h": 0.75,
+     "belir": 0.30000000000000004
+    },
+    {
+     "n": "img:kalp.png",
+     "x": 1.0,
+     "y": 0.2,
+     "h": 0.75,
+     "belir": 0.4
+    },
+    {
+     "n": "img:gozdevir.png",
+     "x": 1.9,
+     "y": 0.2,
+     "h": 0.75,
+     "belir": 0.6
+    }
+   ],
+   "sayac": {
+    "deger": "5 : 1",
+    "birim": "SİHİRLİ ORAN"
+   }
+  },
+  {
+   "cumle": "Bunu hak eden birine gönder! Merak Kâtibi'ne abone ol.",
+   "ortam": "gece",
+   "kamera": {
+    "tip": "push",
+    "hedef": [
+     0,
+     0.9,
+     0
+    ],
+    "r": 5.5,
+    "h": 1.6,
+    "aci": [
+     0,
+     8
+    ]
+   },
+   "nesneler": [
+    {
+     "n": "insan",
+     "x": -0.9,
+     "z": 0,
+     "v": 1
+    },
+    {
+     "n": "insan",
+     "x": 0.9,
+     "z": 0,
+     "v": 4
+    },
+    {
+     "n": "img:kalp.png",
+     "y": 2.2,
+     "h": 0.9
+    }
+   ]
+  }
+ ]
+}

@@ -94,8 +94,10 @@ const Overlay: React.FC<{ ep: MerakEp; f: number }> = ({ ep, f }) => {
   const cap = f >= ep.hookEnd ? (s.caps ?? []).find((c) => f >= c.a && f < c.b + 4)?.text : undefined;
   const hook = f < ep.hookEnd ? Math.min(1, f / 6) * (1 - Math.max(0, Math.min(1, (f - ep.hookEnd + 8) / 8))) : 0;
   const lt = f - s.a;
-  const num = s.sayac ? Number(String(s.sayac.deger).replace(/\D/g, "")) : NaN;
-  const shown = s.sayac ? (Number.isFinite(num) && num > 0 ? Math.round(num * Math.min(1, lt / 28)).toLocaleString("tr-TR") : s.sayac.deger) : "";
+  // tek sayı varsa (önek/sonek korunur: "%86", "#1") sayarak büyür; birden çok sayı ("5 : 1") ya da yazı ise olduğu gibi
+  const sm = s.sayac ? String(s.sayac.deger).match(/^(\D*)(\d+)(\D*)$/) : null;
+  const num = sm ? Number(sm[2]) : NaN;
+  const shown = s.sayac ? (sm && num > 0 ? sm[1] + Math.round(num * Math.min(1, lt / 28)).toLocaleString("tr-TR") + sm[3] : s.sayac.deger) : "";
   const fin = last ? Math.min(1, Math.max(0, (f - (s.b - 75)) / 10)) : 0;
   return (
     <AbsoluteFill style={{ fontFamily: "Inter, 'DejaVu Sans', sans-serif" }}>
