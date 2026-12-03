@@ -13,3 +13,6 @@ Yanağındaki ben bile, benden daha sana yakın
 
 ### Saklanan satır (30 Kas, "hele bir dursun")
 Gözü olan herkesin de, gözü vardır … (İstanbul yerine aday: sevdiğimde / ekmeğimde / kısmetimde)
+
+## Kafiye notu (3 Ara 2026)
+- "tozunu kozunu" (toz/koz tam kafiye, redif -unu). Yakın: dozunu, pozunu; sözünü, gözünü, özünü, közünü, yüzünü. Deyim: "kozunu paylaşmak" (hesaplaşmak).
