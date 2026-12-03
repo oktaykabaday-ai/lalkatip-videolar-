@@ -17,3 +17,4 @@ Gözü olan herkesin de, gözü vardır … (İstanbul yerine aday: sevdiğimde 
 ## Kafiye notu (3 Ara 2026)
 - "tozunu kozunu" (toz/koz tam kafiye, redif -unu). Yakın: dozunu, pozunu; sözünü, gözünü, özünü, közünü, yüzünü. Deyim: "kozunu paylaşmak" (hesaplaşmak).
 - "nakış / bakış" (-akış tam kafiye). Uyan kelimeler: akış, bırakış, kalkış, yakış(ır), takış.
+- "delir / durul" (zıt anlamlı ikili; -ir/-ul aynı vurgu kalıbı, iç kafiye değil ses dengesi). Uyanlar: delir/devril, durul/kurul, yorul, vurul, savrul.
