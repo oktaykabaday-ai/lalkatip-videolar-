@@ -3,7 +3,8 @@
 Kullanım (repo kökünden):
   python3 studio3d/merak-3d/build_merak.py --senaryo /tmp/merak.json --ses /tmp/mk --json /tmp/merak_ep.json --wav /tmp/merak.wav [--img-dir /tmp/mk_img]
 Senaryo biçimi: studio3d/merak-3d/ornek_senaryo.json ve studio3d/KURULUM.md "Merak videosu".
- - sahneler[i].cumle -> /tmp/mk/s{i:02d}.wav (Speko Kaan). Son sahne = final soru cümlesi ("Sence …? Yorumlara yaz. Beğenmeyi ve abone olmayı unutma.")
+ - sahneler[i].cumle -> /tmp/mk/s{i:02d}.wav (Speko Kaan). Son sahne = gönder çağrısı; ilk sahneye geri bağlanır (loop)
+ - "muzik": kodla üretilmiş fon wav yolu (ZORUNLU). Lâl Kâtip şarkısı Merak Kâtibi'nde ASLA kullanılmaz (Okito, 2 Ara 2026).
  - "img:dosya.png" nesneleri --img-dir'den stüdyonun public/merak/ klasörüne kopyalanır.
 Sonra stüdyoda: node scripts/render-ep.mjs /tmp/merak_ep.json /tmp/merak_v.mp4 ve ffmpeg ile ses bindir (KURULUM.md).
 """
@@ -16,8 +17,6 @@ from render import load_wav, best_start, chunks, SR
 
 FPS = 30
 STUDIO = os.path.expanduser("~/studio3d/claude-animated-shorts/studio")
-SARKI = {"laf-i-guzaf": "Laf-ı Güzaf", "harami": "Harami", "kaybedenin-sesini": "Kaybedenin Sesini", "kapi-hala-aralik": "Kapı Hâlâ Aralık",
-         "yargila": "Yargıla", "mesafe": "Mesafe", "bir-insan": "Bir İnsan", "bir-harf": "Bir Harf", "kor-kalbim": "Kör Kalbim", "mecburdum": "Mecburdum"}
 
 
 def main():
@@ -28,7 +27,6 @@ def main():
     ap.add_argument("--wav", required=True)
     ap.add_argument("--img-dir", default=None)
     ap.add_argument("--hedef", type=float, default=58.0)
-    ap.add_argument("--songs", default=os.path.join(ROOT, "songs"))
     a = ap.parse_args()
     sc = json.load(open(a.senaryo, encoding="utf-8"))
     S = sc["sahneler"]
@@ -54,7 +52,7 @@ def main():
         sh.update({"a": 0 if i == 0 else round(s0 * FPS), "b": round(total * FPS) if i == len(S) - 1 else round((s0 + d) * FPS), "caps": caps})
         out.append(sh)
     hook_end = round(min(LEAD + len(voices[0]) / SR, 2.6) * FPS)
-    ep = {"series": "merak", "etiket": sc.get("etiket", "BUNU BİLİYOR MUYDUN?"), "sarki": SARKI.get(sc["sarki"], sc["sarki"]) if sc.get("sarki") else "", "kaynak": sc.get("kaynak", ""),
+    ep = {"series": "merak", "etiket": sc.get("etiket", "BUNU BİLİYOR MUYDUN?"), "sarki": "", "kaynak": sc.get("kaynak", ""),
           "hook": sc["hook"], "hookEnd": hook_end, "total": round(total * FPS), "ortam": sc.get("ortam", "studyo"), "final": sc["final"], "sahneler": out}
     json.dump(ep, open(a.json, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("sahne", len(out), "toplam", round(total, 2), "sn, tempo", round(tempo, 3))
@@ -63,12 +61,12 @@ def main():
     if imgs:
         os.makedirs(os.path.join(STUDIO, "public", "merak"), exist_ok=True)
         for f in imgs: shutil.copy(os.path.join(a.img_dir, f), os.path.join(STUDIO, "public", "merak", f))
-    # mix (voice + Lâl Kâtip song, ducked)
+    # mix (voice + kodla üretilmiş fon, ducked)
     N = int(total * SR) + SR
     vo = np.zeros(N, np.float32)
     for v, s0 in zip(voices, starts): s = int(s0 * SR); vo[s:s + len(v)] += v
-    # sarki = Lâl Kâtip şarkısı (songs/); yoksa "muzik" = kodla üretilmiş fon sesi (wav yolu), ekranda müzik satırı çıkmaz
-    song = load_wav(os.path.join(a.songs, sc["sarki"] + ".mp3")) if sc.get("sarki") else load_wav(sc["muzik"])
+    if sc.get("sarki"): sys.exit("HATA: Merak Kâtibi'nde Lâl Kâtip şarkısı kullanılmaz; 'muzik' (kodla üretilmiş fon wav) ver.")
+    song = load_wav(sc["muzik"])
     st = best_start(song, total); mu = song[st:st + N]
     if len(mu) < N: mu = np.concatenate([mu, np.zeros(N - len(mu), np.float32)])
     env = np.convolve(np.abs(vo), np.ones(int(0.25 * SR)) / int(0.25 * SR), mode="same")

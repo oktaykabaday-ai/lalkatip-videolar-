@@ -1,16 +1,23 @@
-import numpy as np, subprocess
-SR=44100; T=95; N=SR*T
-rng=np.random.default_rng(7)
+import numpy as np, subprocess, sys
+# Kullanım: python3 fon_memleket.py [çıktı.wav] [tohum] [bpm]  — her gün farklı tohum = farklı ezgi
+OUT=sys.argv[1] if len(sys.argv)>1 else "/tmp/mk_fon.wav"; SEED=int(sys.argv[2]) if len(sys.argv)>2 else 7
+SR=44100; T=60; N=SR*T
+rng=np.random.default_rng(SEED)
 out=np.zeros(N,np.float32)
 def pluck(f,dur,amp):
     n=int(SR*dur); p=int(SR/f); buf=rng.uniform(-1,1,p).astype(np.float32); y=np.zeros(n,np.float32)
     for i in range(n):
         y[i]=buf[i%p]; buf[i%p]=0.5*(buf[i%p]+buf[(i+1)%p])*0.996
     return y*amp
-bpm=104; beat=60/bpm
+bpm=int(sys.argv[3]) if len(sys.argv)>3 else 104; beat=60/bpm
 # D major-ish folk scale (uşşak flavor kept simple) — warm & cheerful
 sc=[293.66,329.63,369.99,392.0,440.0,493.88,587.33]
 mel=[4,3,2,1,2,3,4,4, 5,4,3,2,3,2,1,0, 2,3,4,5,6,5,4,3, 2,1,2,3,1,0,0,-1]
+if SEED!=7:  # tohumdan yeni ezgi: basamaklı yürüyüş, her 8 notada kök
+    m=[]; x=2
+    for i in range(32):
+        x=int(np.clip(x+rng.choice([-2,-1,-1,1,1,2]),0,6)); m.append(0 if i%16==15 else (-1 if i%8==7 else x))
+    mel=m
 cache={}
 def note(i):
     if i not in cache: cache[i]=pluck(sc[i],beat*1.6,0.35)
@@ -38,5 +45,5 @@ while t<T-1:
     t+=beat; b+=1
 out/=np.abs(out).max()*1.1
 f=np.linspace(0,1,SR*2); out[:SR*2]*=f
-subprocess.run(["ffmpeg","-v","error","-y","-f","f32le","-ar",str(SR),"-ac","1","-i","-","/tmp/mk_fon.wav"],input=out.astype(np.float32).tobytes(),check=True)
+subprocess.run(["ffmpeg","-v","error","-y","-f","f32le","-ar",str(SR),"-ac","1","-i","-",OUT],input=out.astype(np.float32).tobytes(),check=True)
 print("ok")

@@ -12,7 +12,7 @@ import { LensBlur } from "../bridge/lensblur";
 import { MerakEp, MScene, build, makeEnv, camFor, loadKenney, loadImg, Env } from "./world";
 
 const SAMPLE: MerakEp = {
-  series: "merak", etiket: "BUNU BİLİYOR MUYDUN?", sarki: "Kaybedenin Sesini", kaynak: "Kaynak: örnek", hook: ["PİRAMİTLER YAPILIRKEN", "MAMUTLAR HÂLÂ YAŞIYORDU"], hookEnd: 75, total: 600, ortam: "col",
+  series: "merak", etiket: "BUNU BİLİYOR MUYDUN?", sarki: "", kaynak: "Kaynak: örnek", hook: ["PİRAMİTLER YAPILIRKEN", "MAMUTLAR HÂLÂ YAŞIYORDU"], hookEnd: 75, total: 600, ortam: "col",
   final: { soru: "SENCE NE OLDU?" },
   sahneler: [
     { a: 0, b: 150, ortam: "col", kamera: { tip: "orbit", hedef: [0, 1.2, 0], r: 7, h: 2.4, aci: [-20, 10] }, nesneler: [{ n: "piramit", x: 0, z: 0, s: 1.6 }, { n: "piramit", x: -3, z: -2, s: 1.1 }, { n: "kenney:nature-kit/cactus_tall", x: 2.5, z: 1.5, s: 1.2 }], caps: [{ a: 80, b: 140, text: "Evet, yanlış duymadın." }] },
@@ -92,7 +92,7 @@ const Center: React.FC<{ y: number; children: React.ReactNode; style?: React.CSS
 const Overlay: React.FC<{ ep: MerakEp; f: number }> = ({ ep, f }) => {
   const s = sceneAt(ep, f), last = s === ep.sahneler[ep.sahneler.length - 1];
   const cap = f >= ep.hookEnd ? (s.caps ?? []).find((c) => f >= c.a && f < c.b + 4)?.text : undefined;
-  const hook = f < ep.hookEnd ? Math.min(1, f / 6) * (1 - Math.max(0, Math.min(1, (f - ep.hookEnd + 8) / 8))) : 0;
+  const hook = f < ep.hookEnd ? (1 - Math.max(0, Math.min(1, (f - ep.hookEnd + 8) / 8))) : 0;
   const lt = f - s.a;
   // tek sayı varsa (önek/sonek korunur: "%86", "#1") sayarak büyür; birden çok sayı ("5 : 1") ya da yazı ise olduğu gibi
   const sm = s.sayac ? String(s.sayac.deger).match(/^(\D*)(\d+)(\D*)$/) : null;
@@ -102,14 +102,13 @@ const Overlay: React.FC<{ ep: MerakEp; f: number }> = ({ ep, f }) => {
   return (
     <AbsoluteFill style={{ fontFamily: "Inter, 'DejaVu Sans', sans-serif" }}>
       {hook > 0 && <AbsoluteFill style={{ background: "#000", opacity: 0.55 * hook }} />}
-      {ep.sarki && <div style={{ position: "absolute", left: 40, top: 62, fontSize: 28, fontWeight: 800, color: "rgb(220,210,190)", ...ink(4) }}><span style={{ color: GOLD }}>♪ </span>Müzik: Lâl Kâtip – {ep.sarki}</div>}
       <Center y={150}><span style={{ background: RED, color: WHITE, fontWeight: 900, fontSize: 36, padding: "8px 24px", borderRadius: 12 }}>{ep.etiket}</span></Center>
       <Center y={215}><span style={{ fontWeight: 900, fontSize: 32, color: WHITE, letterSpacing: 4, ...ink(6) }}>MERAK KÂTİBİ</span></Center>
       {hook > 0 && <>
         <Center y={760} style={{ opacity: hook }}><span style={{ fontWeight: 900, fontSize: ep.hook[0].length > 14 ? 74 : 96, color: WHITE, lineHeight: 1.05, ...ink(12) }}>{ep.hook[0]}</span></Center>
         <Center y={900} style={{ opacity: hook }}><span style={{ fontWeight: 900, fontSize: ep.hook[1].length > 14 ? 70 : 90, color: GOLD, lineHeight: 1.05, ...ink(12) }}>{ep.hook[1]}</span></Center>
       </>}
-      {s.sayac && f >= ep.hookEnd && <Center y={470}><div style={{ fontWeight: 900, fontSize: 150, color: GOLD, lineHeight: 1, ...ink(14) }}>{shown}</div>{s.sayac.birim && <div style={{ fontWeight: 900, fontSize: 56, color: WHITE, ...ink(10) }}>{s.sayac.birim}</div>}</Center>}
+      {s.sayac && f >= ep.hookEnd && <Center y={470}><div style={{ fontWeight: 900, fontSize: String(shown).length > 8 ? Math.max(84, Math.floor(1240 / String(shown).length)) : 150, color: GOLD, lineHeight: 1, ...ink(14) }}>{shown}</div>{s.sayac.birim && <div style={{ fontWeight: 900, fontSize: 56, color: WHITE, ...ink(10) }}>{s.sayac.birim}</div>}</Center>}
       {s.kutu && f >= ep.hookEnd && fin === 0 && <Center y={1150}><span style={{ display: "inline-block", background: "rgba(8,8,14,0.82)", border: `4px solid ${GOLD}`, borderRadius: 22, padding: "16px 28px", fontWeight: 800, fontSize: 40, color: WHITE }}>{s.kutu}</span></Center>}
       {cap && fin === 0 && <Center y={1340}><span style={{ fontWeight: 900, fontSize: cap.length > 22 ? 56 : 66, color: WHITE, ...ink(12) }}>{cap}</span></Center>}
       {ep.kaynak && f >= ep.hookEnd && fin === 0 && <div style={{ position: "absolute", left: 40, top: 1392, fontSize: 22, fontWeight: 700, color: "rgba(230,225,215,0.8)", ...ink(3) }}>{ep.kaynak}</div>}
@@ -136,7 +135,8 @@ export const MerakEpComp: React.FC = () => {
   }, [ep, handle]);
   if (!assets) return null;
   const cut = Math.max(0, ...ep.sahneler.slice(1).map((s) => (f >= s.a && f < s.a + 4 ? 1 - (f - s.a) / 4 : 0)));
-  const fade = Math.max(interpolate(f, [0, 6], [1, 0], { extrapolateRight: "clamp" }), interpolate(f, [ep.total - 15, ep.total - 1], [0, 1], { extrapolateLeft: "clamp" }), 0.7 * cut);
+  // loop: başta/sonda kararma YOK (ilk karede hook yazısı görünür, son kare başa bağlanır)
+  const fade = 0.7 * cut;
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <ThreeCanvas width={1080} height={1920} dpr={(getInputProps() as { dpr?: number }).dpr ?? 0.667} shadows

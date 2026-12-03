@@ -89,6 +89,10 @@ Bölümü JSON olarak yaz (örnek: `studio3d/elif-3d/ornek_bolum.json`):
 - Yeni mekân/eşya gerekirse studio3d/elif-3d/src/world.ts'e ekle (kodla, aynı stil), repoya geri kopyala ve commit et.
 
 ### Merak videosu (öğlen, MerakEp) — 3D
+> ★ 3 Ara 2026 (Okito kararları): Merak Kâtibi'nde Lâl Kâtip şarkısı ASLA yok → senaryoda `sarki` YOK, `muzik` = kodla üretilmiş fon
+> (`python3 studio3d/merak-3d/tools/fon_memleket.py /tmp/mk_fon.wav <tohum=AAGG> <bpm>`; `sarki` verilirse build_merak.py durur). Ekrandaki "♪ Müzik" satırı kaldırıldı.
+> 20-30 sn: `build_merak.py ... --hedef 29`. Loop: başta/sonda kararma yok (frame 0'da hook yazısı), son sahne = ilk sahnenin aynısı
+> (aynı kamera/nesneler) ve son cümle hook'a bağlanır. Uzun sayaç yazıları (>8 harf) otomatik küçülür.
 1. Senaryo JSON yaz (örnek: `studio3d/merak-3d/ornek_senaryo.json`): etiket, sarki (songs/ dosya adı, uzantısız), kaynak, ortam, hook [2 satır], final {soru}, sahneler [{cumle, ortam, kamera, nesneler, sayac?, kutu?}]. Son sahne = final soru cümlesi.
    - ortam: studyo · gece · col · buz · orman · deniz
    - kamera: {tip: orbit|push|dolly|ust|yakin, hedef [x,y,z], r (≈ sahne genişliği, m), h (yükseklik), aci [başlangıç, bitiş derece], fov?, blur?}
