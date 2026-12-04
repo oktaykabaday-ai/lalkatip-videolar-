@@ -1,0 +1,218 @@
+{
+ "etiket": "BUNU ONA GÖNDER",
+ "muzik": "/tmp/mk_fon.wav",
+ "kaynak": "Kaynak: Fisher vd. 2010 J Neurophysiol; Kross vd. 2011 PNAS; Marshall 2012 Cyberpsychol; Eastwick vd. 2008 JESP",
+ "ortam": "gece",
+ "hook": [
+  "ONU UNUTAMIYORSAN",
+  "SUÇ SENDE DEĞİL"
+ ],
+ "final": {
+  "soru": "ONU HÂLÂ UNUTAMAYAN BİRİNE GÖNDER",
+  "alt": "GÖNDER, ETİKETLE 👇",
+  "buton": "MERAK KÂTİBİ'NE ABONE OL"
+ },
+ "sahneler": [
+  {
+   "cumle": "Onu hâlâ unutamıyorsan, suç sende değil. Beyninde.",
+   "ortam": "gece",
+   "kamera": {
+    "tip": "push",
+    "hedef": [
+     0,
+     1.1,
+     0
+    ],
+    "r": 6,
+    "h": 1.8,
+    "aci": [
+     -8,
+     6
+    ]
+   },
+   "nesneler": [
+    {
+     "n": "insan",
+     "x": -1.0,
+     "z": 0.2,
+     "v": 2
+    },
+    {
+     "n": "img:kirik_kalp.png",
+     "x": 0.9,
+     "y": 0.9,
+     "h": 1.3
+    }
+   ]
+  },
+  {
+   "cumle": "Bir: Terk edilenlerin beyninde, bağımlılıkla ilgili ödül merkezleri yanıyor.",
+   "ortam": "gece",
+   "kamera": {
+    "tip": "orbit",
+    "hedef": [
+     0,
+     1.0,
+     0
+    ],
+    "r": 5.5,
+    "h": 1.7,
+    "aci": [
+     -12,
+     12
+    ]
+   },
+   "nesneler": [
+    {
+     "n": "img:beyin.png",
+     "y": 0.3,
+     "h": 1.9
+    }
+   ],
+   "sayac": {
+    "deger": "1",
+    "birim": "BAĞIMLILIK GİBİ"
+   }
+  },
+  {
+   "cumle": "İki: Fotoğrafına bakmak, beyinde fiziksel acıyla aynı bölgeleri harekete geçiriyor.",
+   "ortam": "studyo",
+   "kamera": {
+    "tip": "push",
+    "hedef": [
+     0,
+     1.0,
+     0
+    ],
+    "r": 6,
+    "h": 1.6,
+    "aci": [
+     -6,
+     6
+    ]
+   },
+   "nesneler": [
+    {
+     "n": "img:cerceve.png",
+     "x": -0.8,
+     "y": 0.2,
+     "h": 1.6
+    },
+    {
+     "n": "img:beyin.png",
+     "x": 0.9,
+     "y": 0.6,
+     "h": 1.1,
+     "belir": 0.4
+    }
+   ],
+   "sayac": {
+    "deger": "2",
+    "birim": "ACI GİBİ"
+   }
+  },
+  {
+   "cumle": "Üç: Profiline bakmaya devam edenler, daha zor toparlanıyor.",
+   "ortam": "gece",
+   "kamera": {
+    "tip": "push",
+    "hedef": [
+     0,
+     1.0,
+     0
+    ],
+    "r": 5.5,
+    "h": 1.7,
+    "aci": [
+     -6,
+     6
+    ]
+   },
+   "nesneler": [
+    {
+     "n": "insan",
+     "x": -0.9,
+     "z": 0,
+     "v": 2
+    },
+    {
+     "n": "img:telefon.png",
+     "x": 0.7,
+     "y": 0.6,
+     "z": 0.4,
+     "h": 1.3
+    }
+   ],
+   "sayac": {
+    "deger": "3",
+    "birim": "PROFİLİNE BAKMA"
+   }
+  },
+  {
+   "cumle": "İyi haber: İnsanlar ayrılık acısını, olduğundan çok daha büyük sanıyor.",
+   "ortam": "studyo",
+   "kamera": {
+    "tip": "orbit",
+    "hedef": [
+     0,
+     1.0,
+     0
+    ],
+    "r": 5.5,
+    "h": 1.7,
+    "aci": [
+     10,
+     -10
+    ]
+   },
+   "nesneler": [
+    {
+     "n": "img:bantli_kalp.png",
+     "y": 0.4,
+     "h": 1.7
+    },
+    {
+     "n": "gunes",
+     "x": 1.6,
+     "y": 2.4,
+     "z": -1.5,
+     "s": 0.6,
+     "belir": 0.3
+    }
+   ],
+   "kutu": "ACI, SANDIĞINDAN HAFİF GEÇER"
+  },
+  {
+   "cumle": "Bunu, onu hâlâ unutamayan birine gönder. Merak Kâtibi'ne abone ol.",
+   "ortam": "gece",
+   "kamera": {
+    "tip": "push",
+    "hedef": [
+     0,
+     1.1,
+     0
+    ],
+    "r": 6,
+    "h": 1.8,
+    "aci": [
+     -8,
+     6
+    ]
+   },
+   "nesneler": [
+    {
+     "n": "insan",
+     "x": -1.0,
+     "z": 0.2,
+     "v": 2
+    },
+    {
+     "n": "img:kirik_kalp.png",
+     "x": 0.9,
+     "y": 0.9,
+     "h": 1.3
+    }
+   ]
+  }
+ ]
+}
