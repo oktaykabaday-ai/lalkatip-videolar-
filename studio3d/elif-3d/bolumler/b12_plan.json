@@ -1,0 +1,17 @@
+{"series": "elif", "label": "BÖLÜM 12 · 3. KİŞİ", "hook": ["İKİ ELİF YÜZ YÜZE!", "AMA ODADA KİM VAR?"],
+ "vote": {"q": "DİĞER ELİF DÖNÜYOR!", "a": "YÜZÜNÜ|GÖSTER", "b": "KAPAĞA|SAKLAN", "win": "A"},
+ "question": {"q": "ODADA 3. KİŞİ VAR!", "a": "ARKANA|BAK", "b": "KAPAĞA|KAÇ"},
+ "scenes": [
+  {"set": "kubbe", "cam": "genis", "elif": "arka", "clock": "02:59", "state": {"isik": 0, "kubbe_acik": 1}, "fx": "flash red", "sfx": ["hit", "heart"]},
+  {"set": "kubbe", "cam": "goz", "elif": "yok", "clock": "02:56", "state": {"isik": 0}, "fx": "flash", "sfx": ["hit"], "sub": [["Elif ", 0], ["MERCEĞİ KAPATTI", 1]]},
+  {"set": "kubbe", "cam": "detay", "elif": "yok", "clock": "02:57", "state": {"ekran": "TELESKOP|GÖK: 1580"}, "fx": "glitch", "sfx": ["glitch"], "sub": [["Gökyüzü: ", 0], ["1580", 1]]},
+  {"set": "kubbe", "card": "oy", "clock": "02:59", "sub": [["Seçim: ", 0], ["YÜZÜNÜ GÖSTER!", 1]]},
+  {"set": "kubbe", "cam": "elif", "elif": "on", "expr": "stern", "clock": "02:59", "state": {"isik": 0, "kubbe_acik": 1}, "fx": "shake", "sfx": ["heart"], "sub": [["Saklanmadı. ", 0], ["ÖNE ÇIKTI", 1]]},
+  {"set": "kubbe", "cam": "yakin", "elif": "on", "expr": "shock", "clock": "02:59", "state": {"isik": 0, "kubbe_acik": 1}, "fx": "flash red", "sfx": ["hit"], "sub": [["İki Elif ", 0], ["YÜZ YÜZE", 1]]},
+  {"set": "kubbe", "cam": "genis", "elif": "yok", "clock": "03:00", "state": {"isik": 0, "kubbe_acik": 1}, "fx": "red", "sfx": ["heart"], "sub": [["03.00 · Teleskoba ", 0], ["KİMSE BAKMADI", 1]]},
+  {"set": "kubbe", "cam": "detay", "elif": "yok", "clock": "03:00", "state": {"ekran": "SAAT 03.00|KAMERA"}, "fx": "glitch flash", "sfx": ["glitch", "hit"], "sub": [["Monitör ", 0], ["KENDİ YANDI", 1]]},
+  {"set": "kubbe", "cam": "detay", "elif": "yok", "clock": "03:00", "state": {"ekran": "KAMERA|KİŞİ: 3"}, "fx": "glitch flash", "sfx": ["glitch", "hit"], "sub": [["Odada ", 0], ["3 KİŞİ!", 1]]},
+  {"set": "kubbe", "cam": "elif", "elif": "on", "expr": "nervous", "clock": "03:00", "state": {"isik": 0, "kubbe_acik": 1}, "fx": "red", "sfx": ["heart"], "sub": [["Ama burada ", 0], ["İKİ ELİF", 1], [" var…", 0]]},
+  {"set": "kubbe", "cam": "genis", "elif": "arka", "clock": "03:00", "state": {"isik": 0, "kubbe_acik": 1}, "fx": "shake flash", "sfx": ["hit", "riser"], "sub": [["Üçüncüsü ", 0], ["ARKALARINDA!", 1]]},
+  {"set": "kubbe", "card": "soru", "clock": "03:00", "sfx": ["hit"]}
+ ]}
