@@ -18,3 +18,4 @@ Gözü olan herkesin de, gözü vardır … (İstanbul yerine aday: sevdiğimde 
 - "tozunu kozunu" (toz/koz tam kafiye, redif -unu). Yakın: dozunu, pozunu; sözünü, gözünü, özünü, közünü, yüzünü. Deyim: "kozunu paylaşmak" (hesaplaşmak).
 - "nakış / bakış" (-akış tam kafiye). Uyan kelimeler: akış, bırakış, kalkış, yakış(ır), takış.
 - "delir / durul" (zıt anlamlı ikili; -ir/-ul aynı vurgu kalıbı, iç kafiye değil ses dengesi). Uyanlar: delir/devril, durul/kurul, yorul, vurul, savrul.
+- Kelimeler (5 Ara): "zindan", "hercai". zindan → vicdan, gerdan, meydan, hicran (-an ailesi; zaman/tufan/insan/derman daha önce kullanıldı, tekrar etme). hercai → iki anlam: vefasız/dönek + hercai menekşe (çiçek) — tevriye fırsatı.
