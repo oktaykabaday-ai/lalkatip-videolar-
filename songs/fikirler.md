@@ -21,3 +21,4 @@ Gözü olan herkesin de, gözü vardır … (İstanbul yerine aday: sevdiğimde 
 - Kelimeler (5 Ara): "zindan", "hercai". zindan → vicdan, gerdan, meydan, hicran (-an ailesi; zaman/tufan/insan/derman daha önce kullanıldı, tekrar etme). hercai → iki anlam: vefasız/dönek + hercai menekşe (çiçek) — tevriye fırsatı.
 - Kelime (5 Ara): "hilebaz".
 - Kelimeler (7 Ara): "deva", "şer", "Heredot", "mebus".
+- Söz (10 Ara): "Kime yazık, kime ziyan".
