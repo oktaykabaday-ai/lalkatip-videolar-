@@ -22,3 +22,4 @@ Gözü olan herkesin de, gözü vardır … (İstanbul yerine aday: sevdiğimde 
 - Kelime (5 Ara): "hilebaz".
 - Kelimeler (7 Ara): "deva", "şer", "Heredot", "mebus".
 - Söz (10 Ara): "Kime yazık, kime ziyan".
+- Söz (14 Ara): "Sahte kahpe".
