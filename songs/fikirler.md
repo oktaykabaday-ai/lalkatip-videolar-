@@ -23,3 +23,4 @@ Gözü olan herkesin de, gözü vardır … (İstanbul yerine aday: sevdiğimde 
 - Kelimeler (7 Ara): "deva", "şer", "Heredot", "mebus".
 - Söz (10 Ara): "Kime yazık, kime ziyan".
 - Söz (14 Ara): "Sahte kahpe".
+- Kafiye (16 Ara): "kapılacaksın / takılacaksın".
