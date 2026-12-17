@@ -25,3 +25,6 @@ Gözü olan herkesin de, gözü vardır … (İstanbul yerine aday: sevdiğimde 
 - Söz (14 Ara): "Sahte kahpe".
 - Kafiye (16 Ara): "kapılacaksın / takılacaksın".
 - Kafiye (17 Ara, satır sonu): "yazarım / mezarım".
+
+## Kural: tempo eşitliği (17 Ara 2026)
+Şarkı bir yerde hızlı, bir yerde yavaş okunmasın. Verse satırları hep 8+8=16 hece; nakarat satırları kendi içinde eşit (ör. 12/12/12/12). Suno Style'a "steady consistent tempo throughout, even rap flow with same pace every line, no double-time, no slow-downs"; Exclude'a "double-time rap, fast flow, tempo change"; bölüm etiketlerine "same tempo / steady even flow".
