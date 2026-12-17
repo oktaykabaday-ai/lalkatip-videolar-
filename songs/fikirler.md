@@ -24,3 +24,4 @@ Gözü olan herkesin de, gözü vardır … (İstanbul yerine aday: sevdiğimde 
 - Söz (10 Ara): "Kime yazık, kime ziyan".
 - Söz (14 Ara): "Sahte kahpe".
 - Kafiye (16 Ara): "kapılacaksın / takılacaksın".
+- Kafiye (17 Ara, satır sonu): "yazarım / mezarım".
